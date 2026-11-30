@@ -15,11 +15,17 @@ const AdminSidebar = ({ isOpen, isCollapsed }) => {
       path: '/dashboard/project',
       exact: true
     },
-    {
-      title: 'Finance',
-      icon: 'fa-coins',
+   
+     {
+      title: 'Finance Management',
+       icon: 'fa-coins',
       path: '/dashboard/projectfinance',
-      exact: true
+      children: [
+        {
+          title: 'Finance Incomes',
+          path: '/dashboard/projectfinance'
+        }
+      ]
     },
 
     // Employee Management

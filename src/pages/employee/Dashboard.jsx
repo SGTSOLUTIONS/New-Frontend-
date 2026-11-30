@@ -44,14 +44,28 @@ const EmployeeDashboard = () => {
             const response = await api.get("/employee/dashboard");
 
             if (response.data?.success) {
+                const payload = response.data.data || response.data;
+
                 setDashboard((prev) => ({
                     ...prev,
-                    ...response.data.data,
-                }));
-            } else if (response.data?.data) {
-                setDashboard((prev) => ({
-                    ...prev,
-                    ...response.data.data,
+                    employee: payload.employee || prev.employee,
+                    attendance: {
+                        ...prev.attendance,
+                        ...(payload.attendance || {}),
+                        total_days:
+                            payload.attendance?.total_days ??
+                            payload.attendance?.total ??
+                            prev.attendance.total_days,
+                    },
+                    leave: {
+                        ...prev.leave,
+                        ...(payload.leave || {}),
+                    },
+                    salary: {
+                        ...prev.salary,
+                        ...(payload.salary || {}),
+                    },
+                    recent_activities: payload.recent_activities || [],
                 }));
             }
         } catch (err) {
@@ -291,8 +305,8 @@ const EmployeeDashboard = () => {
 
                         <div className="leave-overview">
                             <div className="leave-balance">
-                                <h2>{dashboard.leave.remaining ?? 0}</h2>
-                                <span>Available Leave Days</span>
+                                <h2>{dashboard.leave.remaining == null ? "—" : dashboard.leave.remaining}</h2>
+                                <span>{dashboard.leave.remaining == null ? "Leave balance not configured" : "Available Leave Days"}</span>
                             </div>
 
                             <div className="leave-information">
@@ -349,7 +363,12 @@ const EmployeeDashboard = () => {
 
                             <div className="salary-last-paid">
                                 <i className="fas fa-calendar-check me-2"></i>
-                                Last Paid: {formatDate(dashboard.salary.last_paid)}
+                                Last Paid: {dashboard.salary.last_paid_month
+                                    ? new Date(`${dashboard.salary.last_paid_month}-01T00:00:00`).toLocaleDateString("en-IN", {
+                                        month: "short",
+                                        year: "numeric",
+                                    })
+                                    : formatDate(dashboard.salary.last_paid)}
                             </div>
 
                             <Link

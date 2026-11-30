@@ -24,6 +24,7 @@ const EmployeeSalary = () => {
     });
 
     const [salaryHistory, setSalaryHistory] = useState([]);
+    const [employee, setEmployee] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
@@ -44,12 +45,15 @@ const EmployeeSalary = () => {
 
             const data = response.data?.data || response.data;
 
+            setEmployee(data.employee || null);
+
             setSalary((prev) => ({
                 ...prev,
                 ...(data.salary || {}),
             }));
 
-            setSalaryHistory(data.salary_history || []);
+            // API history contains salary revisions, not payment transactions.
+            setSalaryHistory(data.history || data.salary_history || []);
 
         } catch (err) {
             console.error("Salary fetch error:", err);
@@ -60,6 +64,7 @@ const EmployeeSalary = () => {
             );
 
             setSalaryHistory([]);
+            setEmployee(null);
         } finally {
             setLoading(false);
         }
@@ -93,25 +98,6 @@ const EmployeeSalary = () => {
         { label: "Other Deductions", value: salary.other_deductions },
     ];
 
-    const formatMonth = (month) => {
-        if (!month) return "-";
-
-        if (typeof month === "number" || /^\d+$/.test(String(month))) {
-            const date = new Date(
-                Number(selectedYear),
-                Number(month) - 1,
-                1
-            );
-
-            return date.toLocaleDateString("en-IN", {
-                month: "long",
-                year: "numeric",
-            });
-        }
-
-        return month;
-    };
-
     const formatDate = (date) => {
         if (!date) return "-";
 
@@ -120,16 +106,6 @@ const EmployeeSalary = () => {
             month: "short",
             year: "numeric",
         });
-    };
-
-    const getPaymentStatus = (status) => {
-        const value = String(status || "").toLowerCase();
-
-        if (value === "paid") return "paid";
-        if (value === "pending") return "pending";
-        if (value === "processing") return "processing";
-
-        return "default";
     };
 
     return (
@@ -179,6 +155,29 @@ const EmployeeSalary = () => {
                     </select>
                 </div>
             </div>
+
+            {/* Employee Information */}
+            {!loading && employee && (
+                <div className="salary-employee-card">
+                    <div className="salary-employee-heading">
+                        <div className="salary-employee-avatar">
+                            <i className="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h5>{employee.name || "Employee"}</h5>
+                            <p>{employee.employee_code || "Employee ID not available"}</p>
+                        </div>
+                    </div>
+                    <div className="salary-employee-details">
+                        <div><span>Employee Name</span><strong>{employee.name || "-"}</strong></div>
+                        <div><span>Employee ID</span><strong>{employee.employee_code || "-"}</strong></div>
+                        <div><span>Designation</span><strong>{employee.designation || "-"}</strong></div>
+                        <div><span>Department</span><strong>{employee.department || "-"}</strong></div>
+                        <div><span>Email</span><strong>{employee.email || "-"}</strong></div>
+                        <div><span>Employment Status</span><strong className="text-capitalize">{employee.employment_status || "-"}</strong></div>
+                    </div>
+                </div>
+            )}
 
             {loading ? (
                 <div className="salary-loading">
@@ -329,9 +328,9 @@ const EmployeeSalary = () => {
                             <div>
                                 <h5>
                                     <i className="fas fa-clock-rotate-left me-2"></i>
-                                    Salary Payment History
+                                    Salary Revision History
                                 </h5>
-                                <p>Monthly salary payment records for {selectedYear}</p>
+                                <p>Your salary structure and revision records</p>
                             </div>
 
                             <span className="salary-history-count">
@@ -344,12 +343,12 @@ const EmployeeSalary = () => {
                                 <table className="table salary-history-table mb-0">
                                     <thead>
                                         <tr>
-                                            <th>Month</th>
+                                            <th>Effective From</th>
+                                            <th>Effective To</th>
+                                            <th>Basic Salary</th>
                                             <th>Gross Salary</th>
                                             <th>Deductions</th>
                                             <th>Net Salary</th>
-                                            <th>Payment Date</th>
-                                            <th>Status</th>
                                         </tr>
                                     </thead>
 
@@ -357,23 +356,13 @@ const EmployeeSalary = () => {
                                         {salaryHistory.map((record, index) => (
                                             <tr key={record.id || index}>
                                                 <td>
-                                                    <strong>
-                                                        {formatMonth(record.month)}
-                                                    </strong>
+                                                    <strong>{formatDate(record.effective_from)}</strong>
                                                 </td>
-
+                                                <td>{record.effective_to ? formatDate(record.effective_to) : "Currently applicable"}</td>
+                                                <td>{formatCurrency(record.basic_salary)}</td>
                                                 <td>{formatCurrency(record.gross_salary)}</td>
                                                 <td>{formatCurrency(record.total_deductions)}</td>
-                                                <td className="salary-net-value">
-                                                    {formatCurrency(record.net_salary)}
-                                                </td>
-                                                <td>{formatDate(record.payment_date)}</td>
-
-                                                <td>
-                                                    <span className={`salary-payment-status ${getPaymentStatus(record.status)}`}>
-                                                        {record.status || "Unknown"}
-                                                    </span>
-                                                </td>
+                                                <td className="salary-net-value">{formatCurrency(record.net_salary)}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -383,7 +372,7 @@ const EmployeeSalary = () => {
                             <div className="salary-empty">
                                 <i className="fas fa-file-invoice-dollar"></i>
                                 <h6>No Salary Records</h6>
-                                <p>No salary payment records found for {selectedYear}.</p>
+                                <p>No salary revision records are available.</p>
                             </div>
                         )}
                     </div>

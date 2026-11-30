@@ -12,6 +12,7 @@ import Preloader from './components/Preloader';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import './assets/css/responsive.css';
+import FinanceDashboard from './pages/Admin/finance/FinanceDashboard';
 
 // ==========================================
 // LAZY LOADED PAGES
@@ -229,11 +230,11 @@ function App() {
                                 <Route path="payslips" element={<AdminPayslips />} />
                                 <Route path="salary-details" element={<SalaryDetails />} />
 
+                                <Route path="projectfinance" element={<FinanceDashboard />} />
+
                             </Route>
 
                         </Route>
-
-                        {/* EMPLOYEE */}
 
                         <Route element={
                             <AuthCheck allowedRoles={['employee']} />

@@ -12,7 +12,7 @@ import {
 const ProjectIncomes = ({ projectId, onClose }) => {
     const dispatch = useDispatch();
     const { incomes, loading, errors, success, totalIncome } = useSelector(state => state.projectIncome);
-
+    
     const [showAddModal, setShowAddModal] = useState(false);
     const [editingIncome, setEditingIncome] = useState(null);
     const [formData, setFormData] = useState({
