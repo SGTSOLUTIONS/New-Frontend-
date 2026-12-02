@@ -197,10 +197,33 @@ const LeaveRecords = () => {
     const handleFormChange = (e) => {
         const { name, value } = e.target;
 
-        setForm((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
+        setForm((prev) => {
+            const newForm = { ...prev, [name]: value };
+
+            // If it's a single-day leave and we change the duration,
+            // we must sync the end duration to match the start duration.
+            if (
+                name === "from_day_duration" && 
+                prev.from_date && 
+                prev.to_date && 
+                prev.from_date === prev.to_date
+            ) {
+                newForm.to_day_duration = value;
+            }
+
+            // If we change dates and they become the same day,
+            // ensure the to_day_duration matches the from_day_duration
+            if ((name === "from_date" || name === "to_date") && value) {
+                const fromDate = name === "from_date" ? value : prev.from_date;
+                const toDate = name === "to_date" ? value : prev.to_date;
+                
+                if (fromDate === toDate) {
+                    newForm.to_day_duration = newForm.from_day_duration;
+                }
+            }
+
+            return newForm;
+        });
     };
 
     const openAddModal = () => {
@@ -228,6 +251,7 @@ const LeaveRecords = () => {
             to_date: leave.to_date
                 ? String(leave.to_date).substring(0, 10)
                 : "",
+            // Fallback to full_day if API returns null
             from_day_duration: leave.from_day_duration || "full_day",
             to_day_duration: leave.to_day_duration || "full_day",
             status: approve ? "approved" : leave.status,
@@ -267,8 +291,15 @@ const LeaveRecords = () => {
             (to - from) / (1000 * 60 * 60 * 24)
         ) + 1;
 
+        if (!form.from_day_duration || !form.to_day_duration) {
+            return 0;
+        }
+
         if (calendarDays === 1) {
-            return form.from_day_duration === "full_day" ? 1 : 0.5;
+            if (form.from_day_duration === "full_day") return 1;
+            if (form.from_day_duration === "second_half") return 0.5;
+            if (form.from_day_duration === "first_half") return 0.5;
+            return 0;
         }
 
         let total = calendarDays;
@@ -331,15 +362,23 @@ const LeaveRecords = () => {
             return;
         }
 
+        if (!form.from_day_duration || !form.to_day_duration) {
+            setError("Please select the leave duration.");
+            return;
+        }
+
+        // Ensure that if dates are the same, both durations match perfectly
+        const finalToDuration = form.from_date === form.to_date 
+            ? form.from_day_duration 
+            : form.to_day_duration;
+
         const payload = {
             leave_type: form.leave_type,
             leave_category: form.leave_category,
             from_date: form.from_date,
             to_date: form.to_date,
             from_day_duration: form.from_day_duration,
-            to_day_duration: form.from_date === form.to_date
-                ? form.from_day_duration
-                : form.to_day_duration,
+            to_day_duration: finalToDuration,
             status: form.status,
             remarks: form.remarks || null,
         };
@@ -512,6 +551,8 @@ const LeaveRecords = () => {
     };
 
     const formatDuration = (duration) => {
+        if (!duration) return "Full Day"; // Fallback
+
         const labels = {
             full_day: "Full Day",
             first_half: "First Half",
@@ -919,7 +960,7 @@ const LeaveRecords = () => {
                                         </td>
 
                                         <td>
-                                            {leave.from_date === leave.to_date
+                                            {String(leave.from_date || "").substring(0, 10) === String(leave.to_date || "").substring(0, 10)
                                                 ? formatDuration(leave.from_day_duration)
                                                 : `${formatDuration(leave.from_day_duration)} / ${formatDuration(leave.to_day_duration)}`}
                                         </td>
@@ -1218,24 +1259,18 @@ const LeaveRecords = () => {
                                                 name="from_day_duration"
                                                 className="form-select"
                                                 value={form.from_day_duration}
-                                                onChange={(e) => {
-                                                    const value = e.target.value;
-                                                    setForm((prev) => ({
-                                                        ...prev,
-                                                        from_day_duration: value,
-                                                        ...(prev.from_date && prev.to_date && prev.from_date === prev.to_date
-                                                            ? { to_day_duration: value }
-                                                            : {}),
-                                                    }));
-                                                }}
+                                                onChange={handleFormChange}
                                                 required
                                             >
+                                                <option value="" disabled>Select duration</option>
                                                 <option value="full_day">Full Day</option>
                                                 <option value="first_half">First Half</option>
                                                 <option value="second_half">Second Half</option>
                                             </select>
                                             <small className="text-muted">
-                                                Select the leave duration for the first date.
+                                                {form.from_date && form.to_date && form.from_date === form.to_date
+                                                    ? "Select Full Day, First Half, or Second Half."
+                                                    : "Select the leave duration for the first date."}
                                             </small>
                                         </div>
 
@@ -1252,6 +1287,7 @@ const LeaveRecords = () => {
                                                     onChange={handleFormChange}
                                                     required
                                                 >
+                                                    <option value="" disabled>Select duration</option>
                                                     <option value="full_day">Full Day</option>
                                                     <option value="first_half">First Half</option>
                                                     <option value="second_half">Second Half</option>
