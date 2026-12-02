@@ -1,4 +1,3 @@
-
 /* =====================================================
    EMPLOYEE DASHBOARD
 ===================================================== */
@@ -715,4 +714,387 @@
     .employee-activity-item > small {
         margin-left: 49px;
     }
+}
+
+/* =====================================================
+   EMPLOYEE DASHBOARD — PREMIUM REDESIGN
+   Visual-only overrides. Existing React/API behaviour,
+   routes, calculations and data bindings are unchanged.
+===================================================== */
+
+.employee-dashboard {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 4px 0 24px;
+    color: #243247;
+}
+
+/* Page title */
+.employee-page-heading {
+    margin-bottom: 24px;
+    align-items: center;
+}
+.employee-page-heading h4 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    color: #172b3d;
+    margin-bottom: 6px;
+}
+.employee-page-heading p {
+    color: #7b8998;
+    font-size: 13px;
+}
+.employee-dashboard-date {
+    padding: 11px 16px;
+    border: 1px solid #e5eee8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(26, 61, 43, .055);
+    color: #536477;
+    font-weight: 600;
+}
+.employee-dashboard-date i { color: #14945b; }
+
+/* Employee hero */
+.employee-welcome-card {
+    min-height: 178px;
+    padding: 30px 34px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    background: linear-gradient(112deg, #073f2b 0%, #08623f 52%, #10845a 100%);
+    box-shadow: 0 16px 34px rgba(5, 83, 51, .18);
+}
+.employee-welcome-card::before {
+    content: "";
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    right: 13%;
+    bottom: -220px;
+    border: 42px solid rgba(255,255,255,.055);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.employee-welcome-card::after {
+    width: 230px;
+    height: 230px;
+    right: -45px;
+    top: -135px;
+    border-width: 38px;
+}
+.employee-welcome-content { gap: 22px; }
+.employee-welcome-icon {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.24);
+    box-shadow: 0 8px 22px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.16);
+    font-size: 30px;
+}
+.employee-welcome-label {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    color: #a7f3d0;
+}
+.employee-welcome-content h3 {
+    font-size: 27px;
+    letter-spacing: -.6px;
+    margin-bottom: 7px;
+}
+.employee-welcome-content p { font-size: 13px; color: #d5f5e4; }
+.employee-code {
+    padding: 6px 10px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 7px;
+    background: rgba(255,255,255,.12);
+    font-size: 11px;
+}
+.employee-profile-action {
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: #075333;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 7px 18px rgba(0,0,0,.12);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.employee-profile-action:hover {
+    color: #075333;
+    background: #e8fff2;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0,0,0,.16);
+}
+
+/* KPI cards */
+.employee-summary-row { row-gap: 16px; margin-bottom: 8px; }
+.employee-summary-card {
+    position: relative;
+    min-height: 142px;
+    padding: 23px 21px;
+    gap: 17px;
+    overflow: hidden;
+    border: 1px solid #e8eee9;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 7px 22px rgba(24, 52, 39, .045);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.employee-summary-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 4px;
+    border-radius: 0 5px 5px 0;
+    background: #19a467;
+}
+.employee-summary-card:hover {
+    transform: translateY(-5px);
+    border-color: #cfe7d8;
+    box-shadow: 0 15px 30px rgba(24, 83, 54, .10);
+}
+.summary-icon {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 16px;
+    font-size: 21px;
+}
+.summary-icon.success { color: #07864d; background: #dcfce9; }
+.summary-icon.danger { color: #d92d3a; background: #ffe4e6; }
+.summary-icon.warning { color: #c47a08; background: #fff2cc; }
+.summary-icon.info { color: #087eae; background: #dff4ff; }
+.summary-information span { color: #718092; font-size: 12px; font-weight: 600; }
+.summary-information h3 {
+    color: #172b3d;
+    font-size: 30px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -.7px;
+    margin: 7px 0 6px;
+    font-variant-numeric: tabular-nums;
+}
+.summary-information small { color: #9aa5b1; font-size: 10px; }
+
+/* Main content panels */
+.employee-dashboard > .row.mt-1 { margin-top: 18px !important; }
+.employee-dashboard-card {
+    padding: 25px;
+    border: 1px solid #e7eee9;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 7px 24px rgba(24, 52, 39, .045);
+    transition: box-shadow .2s ease, border-color .2s ease;
+}
+.employee-dashboard-card:hover {
+    border-color: #dcebe1;
+    box-shadow: 0 12px 28px rgba(24, 52, 39, .075);
+}
+.employee-card-heading {
+    margin-bottom: 23px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eef2ef;
+}
+.employee-card-heading h5 {
+    color: #1b3042;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.25px;
+}
+.employee-card-heading p { color: #98a3af; font-size: 11px; }
+.employee-card-heading > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: #f0faf4;
+    color: #087c49;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.employee-card-heading > a:hover { background: #dff6e8; color: #075c38; }
+
+/* Attendance panel */
+.attendance-overview { gap: 32px; min-height: 165px; }
+.attendance-total {
+    width: 148px;
+    height: 148px;
+    min-width: 148px;
+    border: 9px solid #d5f7e4;
+    outline: 5px solid #f0fcf5;
+    background: radial-gradient(circle, #fff 45%, #f0fcf5 100%);
+    box-shadow: 0 8px 20px rgba(16, 150, 84, .08);
+}
+.attendance-total h2 { color: #087c49; font-size: 34px; font-weight: 800; }
+.attendance-total span { color: #7a8997; font-size: 10px; font-weight: 600; }
+.attendance-details > div {
+    padding: 13px 4px;
+    border-bottom: 1px solid #edf2ee;
+}
+.attendance-details span:not(.attendance-dot) { color: #657587; font-size: 13px; }
+.attendance-details strong { color: #1b3042; font-size: 15px; font-weight: 800; }
+.attendance-dot { width: 9px; height: 9px; box-shadow: 0 0 0 4px rgba(0,0,0,.035); }
+
+/* Leave panel */
+.leave-balance {
+    padding: 21px 22px;
+    border: 1px solid #d9f1e2;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #eafaf1 0%, #f7fdf9 100%);
+}
+.leave-balance h2 { color: #087c49; font-size: 35px; font-weight: 800; }
+.leave-balance span { color: #687d70; font-size: 11px; font-weight: 600; }
+.leave-information { gap: 11px; }
+.leave-information > div {
+    min-height: 76px;
+    justify-content: center;
+    padding: 13px;
+    border: 1px solid #e9efeb;
+    border-radius: 11px;
+    background: #fbfdfc;
+}
+.leave-information span { color: #87949f; font-size: 10px; font-weight: 600; }
+.leave-information strong { color: #1d3446; font-size: 19px; font-weight: 800; }
+.leave-overview .btn, .salary-overview .btn {
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Salary panel */
+.salary-overview { padding: 8px 0 2px; }
+.salary-overview > span { color: #87949f; font-size: 12px; font-weight: 600; }
+.salary-overview h2 {
+    display: inline-block;
+    color: #087c49;
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 9px 0 17px;
+    font-variant-numeric: tabular-nums;
+}
+.salary-last-paid {
+    padding: 13px 15px;
+    border: 1px solid #e8efea;
+    border-radius: 10px;
+    background: #f8fbf9;
+    color: #637486;
+    font-size: 11px;
+}
+.salary-last-paid i { color: #15965b; }
+
+/* Quick access */
+.employee-quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.employee-quick-links a {
+    min-height: 68px;
+    padding: 12px;
+    border: 1px solid #e8efea;
+    border-radius: 11px;
+    background: #fbfdfc;
+    color: #425568;
+    gap: 10px;
+    transition: all .2s ease;
+}
+.employee-quick-links a:hover {
+    transform: translateY(-2px);
+    border-color: #bfe6ce;
+    background: #f0faf4;
+    color: #087c49;
+    box-shadow: 0 7px 16px rgba(15, 120, 69, .07);
+}
+.employee-quick-links a > i:first-child {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #e1f7e9;
+    color: #0b8a51;
+    font-size: 15px;
+}
+.employee-quick-links a span { font-size: 11px; font-weight: 700; }
+.employee-quick-links a > i:last-child { margin-left: auto; color: #9aa8a0; }
+
+/* Recent activities timeline */
+.employee-dashboard > .employee-dashboard-card.mt-3 { margin-top: 18px !important; }
+.employee-activity-list { position: relative; padding-left: 3px; }
+.employee-activity-item {
+    position: relative;
+    gap: 15px;
+    padding: 16px 4px;
+    border-bottom: 1px solid #edf2ee;
+}
+.employee-activity-item:last-child { border-bottom: 0; }
+.employee-activity-icon {
+    position: relative;
+    z-index: 1;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border: 1px solid #d8f1e1;
+    background: #edfaf2;
+    color: #0b8a51;
+    font-size: 14px;
+    box-shadow: 0 0 0 5px #fff;
+}
+.employee-activity-content strong { color: #263b4d; font-size: 13px; font-weight: 800; }
+.employee-activity-content p { color: #8794a0; font-size: 11px; line-height: 1.55; }
+.employee-activity-item > small {
+    padding: 6px 9px;
+    border: 1px solid #edf1ee;
+    border-radius: 7px;
+    background: #f8faf9;
+    color: #7d8a96;
+    font-size: 10px;
+    font-weight: 600;
+}
+.employee-empty-activities {
+    padding: 38px 16px;
+    border: 1px dashed #dce8e0;
+    border-radius: 12px;
+    background: #fbfdfc;
+}
+.employee-empty-activities i { color: #a0b3a8; }
+
+/* Responsive refinements */
+@media (max-width: 992px) {
+    .employee-summary-card { min-height: 126px; }
+    .employee-dashboard-card { padding: 21px; }
+    .attendance-overview { gap: 22px; }
+}
+@media (max-width: 768px) {
+    .employee-page-heading { align-items: flex-start; flex-direction: column; }
+    .employee-page-heading h4 { font-size: 22px; }
+    .employee-welcome-card { padding: 23px; border-radius: 16px; }
+    .employee-dashboard-card { padding: 19px; }
+    .employee-quick-links { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 576px) {
+    .employee-dashboard { padding-bottom: 14px; }
+    .employee-welcome-card { padding: 18px; }
+    .employee-welcome-content { align-items: flex-start; gap: 13px; }
+    .employee-welcome-icon { width: 49px; height: 49px; min-width: 49px; border-radius: 13px; font-size: 20px; }
+    .employee-welcome-content h3 { font-size: 18px; overflow-wrap: anywhere; }
+    .employee-summary-card { min-height: 108px; padding: 15px; gap: 12px; }
+    .summary-icon { width: 43px; height: 43px; min-width: 43px; border-radius: 12px; }
+    .summary-information h3 { font-size: 23px; }
+    .employee-dashboard-card { padding: 17px; }
+    .attendance-overview { flex-direction: column; align-items: stretch; gap: 19px; }
+    .attendance-total { margin: 0 auto 5px; }
+    .leave-information { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .leave-information > div { padding: 9px 6px; min-height: 66px; }
+    .leave-information span { font-size: 9px; }
+    .leave-information strong { font-size: 16px; }
+    .employee-quick-links { grid-template-columns: 1fr; }
+    .employee-activity-item { align-items: flex-start; flex-wrap: wrap; }
+    .employee-activity-item > small { margin-left: 56px; }
+}
+@media (max-width: 380px) {
+    .leave-information { grid-template-columns: 1fr; }
 }

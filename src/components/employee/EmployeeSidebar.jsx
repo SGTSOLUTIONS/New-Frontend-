@@ -2,6 +2,8 @@ import React from "react";
 import { NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
 
+import sgtLogo from "../../assets/images/employee/sgt-logo.jpeg";
+
 const EmployeeSidebar = ({
   isOpen,
   isCollapsed,
@@ -76,16 +78,15 @@ const EmployeeSidebar = ({
         isOpen ? "open" : "closed"
       } ${isCollapsed ? "collapsed" : ""}`}
     >
-      {/* ======================================
-          SIDEBAR BRAND
-      ====================================== */}
-
+      {/* SIDEBAR BRAND */}
       <div className="employee-sidebar-header">
-
         <div className="employee-brand-wrapper">
-
           <div className="employee-brand-icon">
-            <i className="fas fa-globe"></i>
+            <img
+              src={sgtLogo}
+              alt="SGT Solutions Logo"
+              className="employee-brand-logo"
+            />
           </div>
 
           {!isCollapsed && (
@@ -94,17 +95,11 @@ const EmployeeSidebar = ({
               <small>Employee Portal</small>
             </div>
           )}
-
         </div>
-
       </div>
 
-      {/* ======================================
-          EMPLOYEE PROFILE
-      ====================================== */}
-
+      {/* EMPLOYEE PROFILE */}
       <div className="employee-sidebar-user">
-
         <img
           src={profileImage}
           alt="Employee Profile"
@@ -118,7 +113,6 @@ const EmployeeSidebar = ({
 
         {!isCollapsed && (
           <div className="employee-sidebar-user-details">
-
             <h6 title={employeeName}>
               {employeeName}
             </h6>
@@ -126,32 +120,24 @@ const EmployeeSidebar = ({
             <small title={employeeRole}>
               {employeeRole}
             </small>
-
           </div>
         )}
-
       </div>
 
-      {/* ======================================
-          NAVIGATION MENU
-      ====================================== */}
-
+      {/* NAVIGATION MENU */}
       <nav className="employee-sidebar-nav">
-
         {!isCollapsed && (
           <div className="employee-menu-heading">
-            MAIN MENU
+            OVERVIEW & SERVICES
           </div>
         )}
 
         <ul className="nav flex-column">
-
           {menuItems.map((item) => (
             <li
               className="nav-item"
               key={item.path}
             >
-
               <NavLink
                 to={item.path}
                 end={item.end || false}
@@ -163,7 +149,6 @@ const EmployeeSidebar = ({
                   }`
                 }
               >
-
                 <i className={`fas ${item.icon}`}></i>
 
                 {!isCollapsed && (
@@ -171,31 +156,18 @@ const EmployeeSidebar = ({
                     {item.title}
                   </span>
                 )}
-
               </NavLink>
-
             </li>
           ))}
-
         </ul>
-
       </nav>
 
-      {/* ======================================
-          SIDEBAR FOOTER
-      ====================================== */}
-
+      {/* SIDEBAR FOOTER */}
       <div className="employee-sidebar-footer">
-
         {!isCollapsed ? (
           <div className="employee-sidebar-footer-content">
-
             <i className="fas fa-shield-halved"></i>
-
-            <span>
-              Secure Employee Portal
-            </span>
-
+            <span>Secure Employee Portal</span>
           </div>
         ) : (
           <div
@@ -205,9 +177,7 @@ const EmployeeSidebar = ({
             <i className="fas fa-shield-halved"></i>
           </div>
         )}
-
       </div>
-
     </aside>
   );
 };

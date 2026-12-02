@@ -23,6 +23,7 @@ const EmployeeHeader = ({
   // Employee details
   const employeeName = user?.name || "Employee";
   const employeeEmail = user?.email || "";
+
   const employeeRole =
     user?.employee?.designation ||
     user?.designation ||
@@ -56,10 +57,7 @@ const EmployeeHeader = ({
     document.addEventListener("mousedown", handleOutsideClick);
 
     return () => {
-      document.removeEventListener(
-        "mousedown",
-        handleOutsideClick
-      );
+      document.removeEventListener("mousedown", handleOutsideClick);
     };
   }, []);
 
@@ -69,9 +67,7 @@ const EmployeeHeader = ({
 
     await dispatch(logoutUser());
 
-    navigate("/login", {
-      replace: true,
-    });
+    navigate("/login", { replace: true });
   };
 
   // Toggle profile dropdown
@@ -87,36 +83,26 @@ const EmployeeHeader = ({
   };
 
   return (
-    <header className="employee-header navbar navbar-expand-lg">
+    <header className="employee-header">
 
       <div className="container-fluid">
 
-        {/* ======================================
-            LEFT SIDE
-        ====================================== */}
-
+        {/* LEFT SIDE */}
         <div className="employee-header-left">
-
-          {/* Sidebar Toggle */}
 
           <button
             type="button"
             className="employee-sidebar-toggle"
             onClick={toggleSidebar}
             aria-label="Toggle sidebar"
+            title="Toggle sidebar"
           >
             <i
               className={`fas ${
-                sidebarOpen
-                  ? "fa-xmark"
-                  : isCollapsed
-                  ? "fa-bars"
-                  : "fa-bars"
+                sidebarOpen ? "fa-xmark" : "fa-bars"
               }`}
             ></i>
           </button>
-
-          {/* Page Branding */}
 
           <div className="employee-header-title">
             <span className="employee-header-heading">
@@ -130,14 +116,10 @@ const EmployeeHeader = ({
 
         </div>
 
-        {/* ======================================
-            RIGHT SIDE
-        ====================================== */}
-
+        {/* RIGHT SIDE */}
         <div className="employee-header-right">
 
-          {/* Notifications */}
-
+          {/* NOTIFICATIONS */}
           <div
             className="employee-header-dropdown notification-wrapper"
             ref={notificationRef}
@@ -160,8 +142,14 @@ const EmployeeHeader = ({
               <div className="employee-dropdown-menu notification-menu">
 
                 <div className="employee-dropdown-header">
-                  <h6>Notifications</h6>
-                  <span>Recent</span>
+                  <div>
+                    <h6>Notifications</h6>
+                    <small>Stay updated</small>
+                  </div>
+
+                  <span className="notification-recent">
+                    Recent
+                  </span>
                 </div>
 
                 <div className="employee-notification-empty">
@@ -183,8 +171,7 @@ const EmployeeHeader = ({
 
           </div>
 
-          {/* Employee Profile */}
-
+          {/* EMPLOYEE PROFILE */}
           <div
             className="employee-header-dropdown profile-wrapper"
             ref={profileRef}
@@ -192,8 +179,11 @@ const EmployeeHeader = ({
 
             <button
               type="button"
-              className="employee-profile-btn"
+              className={`employee-profile-btn ${
+                profileOpen ? "active" : ""
+              }`}
               onClick={toggleProfile}
+              aria-label="Open employee profile menu"
               aria-expanded={profileOpen}
             >
 
@@ -231,8 +221,7 @@ const EmployeeHeader = ({
             {profileOpen && (
               <div className="employee-dropdown-menu profile-menu">
 
-                {/* Profile Details */}
-
+                {/* PROFILE INFORMATION */}
                 <div className="employee-dropdown-user">
 
                   <img
@@ -248,14 +237,14 @@ const EmployeeHeader = ({
                   <div>
                     <h6>{employeeName}</h6>
                     <small>{employeeEmail}</small>
+                    <span>{employeeRole}</span>
                   </div>
 
                 </div>
 
                 <div className="employee-dropdown-divider"></div>
 
-                {/* My Profile */}
-
+                {/* MY PROFILE */}
                 <Link
                   to="/employee/profile"
                   className="employee-dropdown-item"
@@ -265,8 +254,7 @@ const EmployeeHeader = ({
                   <span>My Profile</span>
                 </Link>
 
-                {/* Salary Details */}
-
+                {/* SALARY DETAILS */}
                 <Link
                   to="/employee/salary"
                   className="employee-dropdown-item"
@@ -278,14 +266,13 @@ const EmployeeHeader = ({
 
                 <div className="employee-dropdown-divider"></div>
 
-                {/* Logout */}
-
+                {/* LOGOUT */}
                 <button
                   type="button"
                   className="employee-dropdown-item logout-item"
                   onClick={handleLogout}
                 >
-                  <i className="fas fa-sign-out-alt"></i>
+                  <i className="fas fa-right-from-bracket"></i>
                   <span>Logout</span>
                 </button>
 

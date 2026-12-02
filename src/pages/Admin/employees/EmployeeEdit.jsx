@@ -46,6 +46,7 @@ const EmployeeEdit = () => {
                 throw new Error("Employee information not found.");
             }
 
+
             setForm({
                 name: employee.user?.name || "",
                 email: employee.user?.email || "",
@@ -117,6 +118,7 @@ const EmployeeEdit = () => {
         setErrorMessage("");
     };
 
+
     // ======================================================
     // SUBMIT EMPLOYEE UPDATE
     // ======================================================
@@ -130,10 +132,7 @@ const EmployeeEdit = () => {
         setErrorMessage("");
 
         try {
-            const response = await api.put(
-                `/admin/employees/${id}`,
-                form
-            );
+            const response = await api.put(`/admin/employees/${id}`, form);
 
             if (response.data?.success) {
                 setMessage(
@@ -141,10 +140,8 @@ const EmployeeEdit = () => {
                     "Employee updated successfully."
                 );
 
-                // Refresh form with saved information
                 await fetchEmployee();
             }
-
         } catch (error) {
             console.error("Employee update error:", error);
 

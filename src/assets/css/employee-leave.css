@@ -1,4 +1,3 @@
-
 /* =====================================================
    EMPLOYEE LEAVE MANAGEMENT
 ===================================================== */
@@ -390,7 +389,6 @@
 ===================================================== */
 
 @media (max-width: 992px) {
-
     .leave-application-card,
     .leave-history-card {
         padding: 19px;
@@ -398,7 +396,6 @@
 }
 
 @media (max-width: 768px) {
-
     .leave-summary-card {
         min-height: 95px;
     }
@@ -413,7 +410,6 @@
 }
 
 @media (max-width: 576px) {
-
     .leave-summary-card {
         min-height: 85px;
         padding: 14px;
@@ -441,5 +437,481 @@
 
     .leave-section-heading h5 {
         font-size: 14px;
+    }
+}
+
+/* =====================================================
+   PREMIUM REDESIGN - FINAL OVERRIDES
+===================================================== */
+
+.employee-leave-page {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2px 0 20px;
+}
+
+.leave-summary-row {
+    row-gap: 14px;
+    margin-bottom: 22px;
+}
+
+.leave-summary-card {
+    position: relative;
+    min-height: 124px;
+    padding: 22px;
+    gap: 17px;
+    overflow: hidden;
+    border: 1px solid #e6eee8;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.035);
+}
+
+.leave-summary-card::after {
+    content: "";
+    position: absolute;
+    width: 94px;
+    height: 94px;
+    right: -34px;
+    bottom: -43px;
+    border: 15px solid rgba(22, 163, 74, 0.045);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.leave-summary-card:hover {
+    transform: translateY(-4px);
+    border-color: #cfe6d6;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.07);
+}
+
+.leave-summary-icon {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    border-radius: 15px;
+    font-size: 20px;
+}
+
+.leave-summary-icon.primary {
+    background: linear-gradient(145deg, #eeefff, #dfe4ff);
+    color: #5146c8;
+}
+
+.leave-summary-icon.warning {
+    background: linear-gradient(145deg, #fff7df, #ffedb5);
+    color: #c17a09;
+}
+
+.leave-summary-icon.success {
+    background: linear-gradient(145deg, #e8fbef, #d3f5df);
+    color: #13834a;
+}
+
+.leave-summary-icon.info {
+    background: linear-gradient(145deg, #e8f6ff, #d5edfc);
+    color: #087db5;
+}
+
+.leave-summary-card span {
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.leave-summary-card h3 {
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -0.7px;
+    font-variant-numeric: tabular-nums;
+}
+
+.leave-application-card,
+.leave-history-card {
+    padding: 25px;
+    border: 1px solid #e5ede7;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.035);
+    background: #ffffff;
+}
+
+.leave-application-card {
+    background: linear-gradient(180deg, #fbfefc 0, #ffffff 190px);
+}
+
+.leave-section-heading {
+    align-items: flex-start;
+    margin-bottom: 22px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #eaf0ec;
+}
+
+.leave-section-heading h5 {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    letter-spacing: -0.25px;
+}
+
+.leave-section-heading h5 i {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 9px !important;
+    border-radius: 10px;
+    background: #e7f7ec;
+    color: #158348;
+    font-size: 14px;
+}
+
+.leave-section-heading p {
+    margin-left: 43px;
+    font-size: 11px;
+}
+
+.leave-application-card form label {
+    color: #3f5146;
+    font-size: 11px;
+    letter-spacing: 0.1px;
+}
+
+.leave-application-card .form-control,
+.leave-application-card .form-select {
+    min-height: 46px;
+    padding: 10px 13px;
+    border: 1px solid #e1eae4;
+    border-radius: 10px;
+    background-color: #fcfefc;
+    color: #2f4036;
+    font-size: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.leave-application-card textarea.form-control {
+    min-height: 126px;
+    line-height: 1.6;
+}
+
+.leave-application-card .form-control:hover,
+.leave-application-card .form-select:hover {
+    border-color: #cbded0;
+}
+
+.leave-application-card .form-control:focus,
+.leave-application-card .form-select:focus {
+    border-color: #20a05a;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.10);
+}
+
+.leave-application-card .form-control::placeholder {
+    color: #a5b2a9;
+    font-size: 11px;
+}
+
+.leave-days-preview {
+    min-height: 56px;
+    padding: 13px 15px;
+    margin: 2px 0 20px;
+    border: 1px solid #cfead7;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #effbf3, #f7fdf8);
+}
+
+.leave-days-preview i {
+    width: 31px;
+    height: 31px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #d9f4e1;
+    font-size: 14px;
+}
+
+.leave-days-preview span {
+    color: #53695b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.leave-days-preview strong {
+    color: #117a40;
+    font-size: 15px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.leave-application-card .alert.alert-light {
+    padding: 13px 14px;
+    margin-bottom: 17px;
+    border: 1px dashed #cbded0 !important;
+    border-radius: 10px;
+    background: #f7faf8;
+    color: #627168;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.leave-application-card .alert.alert-light i {
+    color: #16834a;
+}
+
+.leave-application-card button[type="submit"] {
+    min-height: 47px;
+    border: 1px solid #148044;
+    border-radius: 10px;
+    background: linear-gradient(105deg, #168247, #15945a);
+    box-shadow: 0 5px 12px rgba(21, 128, 61, 0.13);
+    font-size: 12px;
+    letter-spacing: 0.1px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.leave-application-card button[type="submit"]:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: linear-gradient(105deg, #116b3a, #117c4a);
+    box-shadow: 0 8px 17px rgba(21, 128, 61, 0.19);
+}
+
+.leave-record-count {
+    padding: 7px 11px;
+    border: 1px solid #d8eee0;
+    border-radius: 8px;
+    background: #f0faf3;
+    font-size: 10px;
+}
+
+.leave-history-list {
+    position: relative;
+    gap: 0;
+}
+
+.leave-history-item {
+    position: relative;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid #edf2ee;
+}
+
+.leave-history-item:first-child {
+    padding-top: 3px;
+}
+
+.leave-history-item:last-child {
+    padding-bottom: 3px;
+    border-bottom: none;
+}
+
+.leave-history-icon {
+    position: relative;
+    z-index: 1;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border: 1px solid #d9efe0;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #f0fbf3, #e3f7e9);
+    color: #16834a;
+    font-size: 15px;
+}
+
+.leave-history-details {
+    gap: 6px;
+    padding-top: 2px;
+}
+
+.leave-history-details > strong {
+    color: #263b30;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.leave-history-details > span {
+    color: #617268;
+    font-size: 11px;
+}
+
+.leave-history-details > small {
+    color: #94a39a;
+    font-size: 10px;
+}
+
+.leave-history-details > div.mt-1 {
+    margin-top: 3px !important;
+}
+
+.leave-history-details > div.mt-1 small {
+    color: #84938a;
+    font-size: 10px;
+}
+
+.leave-history-details > div.mt-1 strong {
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.leave-history-details p {
+    margin-top: 4px;
+    color: #64756b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.leave-status {
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 9px;
+    letter-spacing: 0.15px;
+}
+
+.leave-status.approved {
+    border-color: #ccebd6;
+    background: #e9f9ee;
+    color: #147a40;
+}
+
+.leave-status.rejected {
+    border-color: #f5d4d4;
+    background: #fff0f0;
+    color: #c52d2d;
+}
+
+.leave-status.pending {
+    border-color: #f4e3b9;
+    background: #fff8e7;
+    color: #a66a08;
+}
+
+.leave-status.cancelled,
+.leave-status.default {
+    border-color: #e3e8e5;
+    background: #f4f6f5;
+    color: #66736b;
+}
+
+.leave-loading,
+.leave-empty {
+    min-height: 280px;
+}
+
+.leave-empty {
+    padding: 30px 20px;
+}
+
+.leave-empty > i {
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border-radius: 18px;
+    background: #eff8f1;
+    color: #21864d;
+    font-size: 24px;
+}
+
+.leave-empty h6 {
+    color: #34483b;
+    font-size: 14px;
+}
+
+.leave-empty p {
+    color: #91a097;
+    font-size: 11px;
+}
+
+.employee-leave-page > .alert {
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+@media (max-width: 992px) {
+    .leave-application-card,
+    .leave-history-card {
+        padding: 21px;
+    }
+
+    .leave-summary-card {
+        min-height: 112px;
+    }
+}
+
+@media (max-width: 768px) {
+    .leave-summary-card {
+        min-height: 105px;
+    }
+
+    .leave-history-item {
+        flex-wrap: nowrap;
+    }
+
+    .leave-status {
+        margin-left: 0;
+    }
+
+    .leave-section-heading p {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .leave-summary-card {
+        min-height: 94px;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .leave-summary-icon {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        font-size: 16px;
+    }
+
+    .leave-summary-card h3 {
+        font-size: 24px;
+    }
+
+    .leave-application-card,
+    .leave-history-card {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .leave-section-heading {
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .leave-section-heading h5 {
+        font-size: 14px;
+    }
+
+    .leave-history-item {
+        gap: 10px;
+        padding: 15px 0;
+    }
+
+    .leave-history-icon {
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+        border-radius: 11px;
+    }
+
+    .leave-history-details > strong {
+        font-size: 12px;
+    }
+
+    .leave-status {
+        padding: 5px 7px;
+        font-size: 8px;
+    }
+
+    .leave-days-preview {
+        padding: 11px;
     }
 }

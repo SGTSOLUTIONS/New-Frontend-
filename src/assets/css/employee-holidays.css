@@ -353,7 +353,6 @@
 ===================================================== */
 
 @media (max-width: 768px) {
-
     .holiday-filter-card {
         flex-wrap: wrap;
     }
@@ -376,7 +375,6 @@
 }
 
 @media (max-width: 576px) {
-
     .holiday-summary-card {
         min-height: 90px;
         padding: 14px;
@@ -409,5 +407,409 @@
 
     .holiday-information-note {
         padding: 13px;
+    }
+}
+
+/* =====================================================
+   PREMIUM HOLIDAY CALENDAR REDESIGN
+===================================================== */
+
+.employee-holidays-page {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2px 0 20px;
+}
+
+/* Summary cards */
+.holiday-summary-row {
+    row-gap: 14px;
+    margin-bottom: 22px;
+}
+
+.holiday-summary-card {
+    position: relative;
+    min-height: 122px;
+    padding: 22px;
+    gap: 17px;
+    overflow: hidden;
+    border: 1px solid #e5ede7;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.035);
+}
+
+.holiday-summary-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -36px;
+    bottom: -48px;
+    border: 16px solid rgba(22, 163, 74, 0.045);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.holiday-summary-card:hover {
+    transform: translateY(-4px);
+    border-color: #cfe6d6;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.07);
+}
+
+.holiday-summary-icon {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    border-radius: 15px;
+    font-size: 20px;
+}
+
+.holiday-summary-icon.green {
+    background: linear-gradient(145deg, #e8fbef, #d3f5df);
+    color: #13834a;
+}
+
+.holiday-summary-icon.blue {
+    background: linear-gradient(145deg, #e8f6ff, #d5edfc);
+    color: #087db5;
+}
+
+.holiday-summary-icon.orange {
+    background: linear-gradient(145deg, #fff7df, #ffedb5);
+    color: #c17a09;
+}
+
+.holiday-summary-card span {
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.holiday-summary-card h3 {
+    font-size: 29px;
+    line-height: 1.1;
+    letter-spacing: -0.6px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Year selector panel */
+.holiday-filter-card {
+    align-items: flex-end;
+    gap: 18px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    border: 1px solid #e5ede7;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+}
+
+.holiday-filter-card > div:first-child {
+    width: 230px;
+}
+
+.holiday-filter-card label {
+    color: #3f5146;
+    font-size: 11px;
+}
+
+.holiday-filter-card .form-select {
+    min-height: 45px;
+    padding: 9px 13px;
+    border-color: #e1eae4;
+    border-radius: 9px;
+    background-color: #fcfefc;
+    font-size: 12px;
+}
+
+.holiday-filter-card .form-select:focus {
+    border-color: #20a05a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.10);
+}
+
+.holiday-filter-note {
+    min-height: 42px;
+    padding: 11px 14px;
+    border: 1px solid #d8eee0;
+    border-radius: 9px;
+    background: #f0faf3;
+    color: #168047;
+    font-size: 11px;
+}
+
+/* Main calendar surface */
+.holiday-calendar-card {
+    border: 1px solid #e3ebe5;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.035);
+}
+
+.holiday-calendar-heading {
+    padding: 22px 24px;
+    background: linear-gradient(105deg, #fbfefc, #ffffff);
+    border-bottom: 1px solid #eaf0ec;
+}
+
+.holiday-calendar-heading h5 {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.holiday-calendar-heading h5 i {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 9px !important;
+    border-radius: 10px;
+    background: #e7f7ec;
+    color: #158348;
+    font-size: 14px;
+}
+
+.holiday-calendar-heading p {
+    margin-left: 43px;
+    font-size: 11px;
+}
+
+.holiday-count {
+    padding: 8px 12px;
+    border: 1px solid #d8eee0;
+    border-radius: 9px;
+    background: #f0faf3;
+    font-size: 10px;
+}
+
+/* Month header strips */
+.holiday-month-section {
+    border-bottom: 1px solid #eaf0ec;
+}
+
+.holiday-month-heading {
+    padding: 15px 24px;
+    background: linear-gradient(90deg, #f1faf4, #f9fcfa);
+    border-left: 3px solid #1b9655;
+}
+
+.holiday-month-heading h6 {
+    color: #17613a;
+    font-size: 13px;
+    letter-spacing: 0.1px;
+}
+
+.holiday-month-heading span {
+    color: #718178;
+    font-size: 10px;
+}
+
+/* Holiday table */
+.holiday-table {
+    min-width: 720px;
+}
+
+.holiday-table thead th {
+    padding: 14px 17px;
+    background: #fbfdfb;
+    color: #718078;
+    border-bottom: 1px solid #e9efeb;
+    font-size: 9px;
+    letter-spacing: 0.65px;
+}
+
+.holiday-table tbody td {
+    padding: 15px 17px;
+    color: #68776e;
+    border-bottom: 1px solid #f0f4f1;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.holiday-table tbody tr {
+    transition: background 0.18s ease;
+}
+
+.holiday-table tbody tr:hover {
+    background: #f6fcf8;
+}
+
+.holiday-table tbody td strong {
+    color: #23613e;
+    font-weight: 700;
+}
+
+.holiday-table .holiday-name {
+    color: #2c4034;
+    font-weight: 700;
+}
+
+.holiday-category {
+    padding: 6px 10px;
+    border: 1px solid #d7eee0;
+    border-radius: 7px;
+    background: #effaf2;
+    color: #187b43;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* Upcoming date emphasis without changing holiday data */
+.holiday-table tbody tr:focus-within {
+    outline: 2px solid rgba(22, 163, 74, 0.2);
+    outline-offset: -2px;
+}
+
+/* Loading and empty state */
+.holiday-loading {
+    min-height: 290px;
+}
+
+.holiday-empty {
+    min-height: 310px;
+    padding: 35px 20px;
+}
+
+.holiday-empty > i {
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    border-radius: 19px;
+    background: #eff8f1;
+    color: #21864d;
+    font-size: 25px;
+}
+
+.holiday-empty h6 {
+    color: #34483b;
+    font-size: 14px;
+}
+
+.holiday-empty p {
+    max-width: 360px;
+    color: #91a097;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Information note */
+.holiday-information-note {
+    padding: 17px 19px;
+    border: 1px solid #dcebe1;
+    border-left: 3px solid #1b9655;
+    border-radius: 10px;
+    background: #f7fbf8;
+}
+
+.holiday-information-note > i {
+    color: #16834a;
+}
+
+.holiday-information-note strong {
+    color: #30483a;
+    font-size: 12px;
+}
+
+.holiday-information-note p {
+    color: #68796e;
+    font-size: 11px;
+}
+
+/* Error alert */
+.employee-holidays-page > .alert {
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .holiday-summary-card {
+        min-height: 112px;
+        padding: 18px;
+    }
+
+    .holiday-calendar-heading {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 768px) {
+    .holiday-filter-card {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .holiday-filter-card > div:first-child {
+        width: 100%;
+    }
+
+    .holiday-filter-note {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .holiday-calendar-heading {
+        align-items: flex-start;
+    }
+
+    .holiday-month-heading {
+        padding: 14px 17px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .holiday-summary-card {
+        min-height: 94px;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .holiday-summary-icon {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    .holiday-summary-card h3 {
+        font-size: 24px;
+    }
+
+    .holiday-filter-card {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .holiday-calendar-card {
+        border-radius: 12px;
+    }
+
+    .holiday-calendar-heading {
+        gap: 10px;
+        padding: 16px;
+    }
+
+    .holiday-calendar-heading h5 {
+        font-size: 14px;
+    }
+
+    .holiday-calendar-heading p {
+        margin-left: 0;
+    }
+
+    .holiday-month-heading {
+        padding: 12px 14px;
+    }
+
+    .holiday-table thead th,
+    .holiday-table tbody td {
+        padding: 12px 13px;
+    }
+
+    .holiday-information-note {
+        padding: 14px;
     }
 }

@@ -7,6 +7,8 @@ const initialForm = {
     leave_category: "",
     from_date: "",
     to_date: "",
+    from_day_duration: "full_day",
+    to_day_duration: "full_day",
     status: "approved",
     remarks: "",
 };
@@ -24,10 +26,36 @@ const LeaveRecords = () => {
         unpaid_leave_days: 0,
     });
 
+    const currentDate = new Date();
+    const currentMonth = String(currentDate.getMonth() + 1);
+    const currentYear = String(currentDate.getFullYear());
+
     const [filters, setFilters] = useState({
         employee_id: "",
         status: "",
+        month: currentMonth,
+        year: currentYear,
     });
+
+    const monthOptions = [
+        { value: "1", label: "January" },
+        { value: "2", label: "February" },
+        { value: "3", label: "March" },
+        { value: "4", label: "April" },
+        { value: "5", label: "May" },
+        { value: "6", label: "June" },
+        { value: "7", label: "July" },
+        { value: "8", label: "August" },
+        { value: "9", label: "September" },
+        { value: "10", label: "October" },
+        { value: "11", label: "November" },
+        { value: "12", label: "December" },
+    ];
+
+    const yearOptions = Array.from(
+        { length: 8 },
+        (_, index) => Number(currentYear) - 5 + index
+    );
 
     const [page, setPage] = useState(1);
 
@@ -78,6 +106,8 @@ const LeaveRecords = () => {
                 params: {
                     employee_id: filters.employee_id || undefined,
                     status: filters.status || undefined,
+                    month: filters.month || undefined,
+                    year: filters.year || undefined,
                     page,
                     per_page: 15,
                 },
@@ -116,6 +146,8 @@ const LeaveRecords = () => {
             const response = await api.get("/admin/leaves/statistics", {
                 params: {
                     employee_id: filters.employee_id || undefined,
+                    month: filters.month || undefined,
+                    year: filters.year || undefined,
                 },
             });
 
@@ -133,7 +165,7 @@ const LeaveRecords = () => {
         } catch (err) {
             console.error("Leave statistics error:", err);
         }
-    }, [filters.employee_id]);
+    }, [filters.employee_id, filters.month, filters.year]);
 
     useEffect(() => {
         fetchEmployees();
@@ -196,6 +228,8 @@ const LeaveRecords = () => {
             to_date: leave.to_date
                 ? String(leave.to_date).substring(0, 10)
                 : "",
+            from_day_duration: leave.from_day_duration || "full_day",
+            to_day_duration: leave.to_day_duration || "full_day",
             status: approve ? "approved" : leave.status,
             remarks: leave.remarks || "",
         });
@@ -229,9 +263,25 @@ const LeaveRecords = () => {
             return 0;
         }
 
-        return Math.round(
+        const calendarDays = Math.round(
             (to - from) / (1000 * 60 * 60 * 24)
         ) + 1;
+
+        if (calendarDays === 1) {
+            return form.from_day_duration === "full_day" ? 1 : 0.5;
+        }
+
+        let total = calendarDays;
+
+        if (form.from_day_duration !== "full_day") {
+            total -= 0.5;
+        }
+
+        if (form.to_day_duration !== "full_day") {
+            total -= 0.5;
+        }
+
+        return total;
     };
 
     // --------------------------------------------------
@@ -286,6 +336,10 @@ const LeaveRecords = () => {
             leave_category: form.leave_category,
             from_date: form.from_date,
             to_date: form.to_date,
+            from_day_duration: form.from_day_duration,
+            to_day_duration: form.from_date === form.to_date
+                ? form.from_day_duration
+                : form.to_day_duration,
             status: form.status,
             remarks: form.remarks || null,
         };
@@ -418,6 +472,8 @@ const LeaveRecords = () => {
         setFilters({
             employee_id: "",
             status: "",
+            month: currentMonth,
+            year: currentYear,
         });
 
         setPage(1);
@@ -453,6 +509,16 @@ const LeaveRecords = () => {
 
         return styles[status?.toLowerCase()] ||
             "bg-secondary-subtle text-secondary";
+    };
+
+    const formatDuration = (duration) => {
+        const labels = {
+            full_day: "Full Day",
+            first_half: "First Half",
+            second_half: "Second Half",
+        };
+
+        return labels[duration] || "Full Day";
     };
 
     const getCategoryBadge = (category) => {
@@ -662,7 +728,7 @@ const LeaveRecords = () => {
 
                     <div className="row g-3 align-items-end">
 
-                        <div className="col-md-5">
+                        <div className="col-md-3">
                             <label className="form-label fw-semibold">
                                 Employee
                             </label>
@@ -688,7 +754,7 @@ const LeaveRecords = () => {
                             </select>
                         </div>
 
-                        <div className="col-md-4">
+                        <div className="col-md-2">
                             <label className="form-label fw-semibold">
                                 Application Status
                             </label>
@@ -703,6 +769,42 @@ const LeaveRecords = () => {
                                 <option value="pending">Pending</option>
                                 <option value="approved">Approved</option>
                                 <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+
+                        <div className="col-md-2">
+                            <label className="form-label fw-semibold">
+                                Month
+                            </label>
+                            <select
+                                name="month"
+                                className="form-select"
+                                value={filters.month}
+                                onChange={handleFilterChange}
+                            >
+                                {monthOptions.map((month) => (
+                                    <option key={month.value} value={month.value}>
+                                        {month.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div className="col-md-2">
+                            <label className="form-label fw-semibold">
+                                Year
+                            </label>
+                            <select
+                                name="year"
+                                className="form-select"
+                                value={filters.year}
+                                onChange={handleFilterChange}
+                            >
+                                {yearOptions.map((year) => (
+                                    <option key={year} value={year}>
+                                        {year}
+                                    </option>
+                                ))}
                             </select>
                         </div>
 
@@ -742,6 +844,7 @@ const LeaveRecords = () => {
                                 <th>Category</th>
                                 <th>From Date</th>
                                 <th>To Date</th>
+                                <th>Duration</th>
                                 <th>Days</th>
                                 <th>Remarks</th>
                                 <th>Status</th>
@@ -753,7 +856,7 @@ const LeaveRecords = () => {
 
                             {loading ? (
                                 <tr>
-                                    <td colSpan="10" className="text-center py-5">
+                                    <td colSpan="11" className="text-center py-5">
                                         <div className="spinner-border text-success"></div>
 
                                         <p className="text-muted mt-2 mb-0">
@@ -763,7 +866,7 @@ const LeaveRecords = () => {
                                 </tr>
                             ) : leaves.length === 0 ? (
                                 <tr>
-                                    <td colSpan="10" className="text-center py-5">
+                                    <td colSpan="11" className="text-center py-5">
                                         <i className="bi bi-calendar-x fs-1 text-muted"></i>
 
                                         <h6 className="mt-2">
@@ -813,6 +916,12 @@ const LeaveRecords = () => {
 
                                         <td>
                                             {formatDate(leave.to_date || leave.end_date)}
+                                        </td>
+
+                                        <td>
+                                            {leave.from_date === leave.to_date
+                                                ? formatDuration(leave.from_day_duration)
+                                                : `${formatDuration(leave.from_day_duration)} / ${formatDuration(leave.to_day_duration)}`}
                                         </td>
 
                                         <td>
@@ -1100,6 +1209,61 @@ const LeaveRecords = () => {
 
                                         <div className="col-md-6">
                                             <label className="form-label fw-semibold">
+                                                {form.from_date && form.to_date && form.from_date === form.to_date
+                                                    ? "Leave Duration *"
+                                                    : "First Date Duration *"}
+                                            </label>
+
+                                            <select
+                                                name="from_day_duration"
+                                                className="form-select"
+                                                value={form.from_day_duration}
+                                                onChange={(e) => {
+                                                    const value = e.target.value;
+                                                    setForm((prev) => ({
+                                                        ...prev,
+                                                        from_day_duration: value,
+                                                        ...(prev.from_date && prev.to_date && prev.from_date === prev.to_date
+                                                            ? { to_day_duration: value }
+                                                            : {}),
+                                                    }));
+                                                }}
+                                                required
+                                            >
+                                                <option value="full_day">Full Day</option>
+                                                <option value="first_half">First Half</option>
+                                                <option value="second_half">Second Half</option>
+                                            </select>
+                                            <small className="text-muted">
+                                                Select the leave duration for the first date.
+                                            </small>
+                                        </div>
+
+                                        {form.from_date && form.to_date && form.from_date !== form.to_date && (
+                                            <div className="col-md-6">
+                                                <label className="form-label fw-semibold">
+                                                    Last Date Duration *
+                                                </label>
+
+                                                <select
+                                                    name="to_day_duration"
+                                                    className="form-select"
+                                                    value={form.to_day_duration}
+                                                    onChange={handleFormChange}
+                                                    required
+                                                >
+                                                    <option value="full_day">Full Day</option>
+                                                    <option value="first_half">First Half</option>
+                                                    <option value="second_half">Second Half</option>
+                                                </select>
+                                                <small className="text-muted">
+                                                    All dates between the first and last date count as full days.
+                                                </small>
+                                            </div>
+                                        )}
+
+                                        <div className="col-md-6">
+                                            <label className="form-label fw-semibold">
                                                 Total Leave Days
                                             </label>
 
@@ -1109,6 +1273,9 @@ const LeaveRecords = () => {
                                                 value={calculateDays()}
                                                 readOnly
                                             />
+                                            <small className="text-muted">
+                                                Half-day selections are calculated automatically.
+                                            </small>
                                         </div>
 
                                         <div className="col-12">

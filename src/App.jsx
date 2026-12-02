@@ -11,6 +11,10 @@ import Preloader from './components/Preloader';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+
+// Font Awesome icons
+import '@fortawesome/fontawesome-free/css/all.min.css';
+
 import './assets/css/responsive.css';
 import FinanceDashboard from './pages/Admin/finance/FinanceDashboard';
 

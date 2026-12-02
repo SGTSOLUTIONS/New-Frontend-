@@ -1,5 +1,3 @@
-// src/components/employee/EmployeeFooter.jsx
-
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -11,46 +9,44 @@ const EmployeeFooter = () => {
 
       <div className="container-fluid">
 
-        <div className="row align-items-center">
+        <div className="employee-footer-main">
 
-          {/* Copyright */}
+          {/* COPYRIGHT */}
+          <div className="employee-footer-brand">
 
-          <div className="col-md-6">
+            <div className="employee-footer-copyright">
+              <span className="footer-company-name">
+                SGT SOLUTIONS
+              </span>
 
-            <p className="employee-footer-copyright mb-0">
-              &copy; {currentYear} SGT SOLUTIONS.
-              All rights reserved.
-            </p>
+              <span>
+                © {currentYear}. All rights reserved.
+              </span>
+            </div>
 
-          </div>
-
-          {/* Footer Links */}
-
-          <div className="col-md-6">
-
-            <ul className="employee-footer-links list-inline mb-0">
-
-              <li className="list-inline-item">
-                <Link to="/employee/dashboard">
-                  Dashboard
-                </Link>
-              </li>
-
-              <li className="list-inline-item">
-                <Link to="/employee/profile">
-                  My Profile
-                </Link>
-              </li>
-
-              <li className="list-inline-item">
-                <a href="mailto:info@sgtsolutions.in">
-                  Support
-                </a>
-              </li>
-
-            </ul>
+            
 
           </div>
+
+          {/* FOOTER LINKS */}
+          <nav className="employee-footer-navigation">
+
+            <Link to="/employee/dashboard">
+              <i className="fas fa-house"></i>
+              Dashboard
+            </Link>
+
+            <Link to="/employee/profile">
+              <i className="fas fa-user"></i>
+              My Profile
+            </Link>
+
+            <a href="mailto:info@sgtsolutions.in">
+              <i className="fas fa-headset"></i>
+              Support
+            </a>
+
+          </nav>
 
         </div>
 

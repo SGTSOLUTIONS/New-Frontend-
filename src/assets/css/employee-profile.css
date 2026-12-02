@@ -310,3 +310,315 @@
         padding: 10px;
     }
 }
+
+
+/* =====================================================
+   EMPLOYEE PROFILE - PREMIUM VISUAL UPDATE
+   Additive CSS overrides. Existing JSX class names,
+   API calls, profile fields and behavior are unchanged.
+===================================================== */
+
+.employee-profile-page {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2px 0 18px;
+}
+
+/* Profile hero */
+.profile-overview-card {
+    min-height: 190px;
+    display: flex;
+    align-items: center;
+    padding: 32px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 88% 18%, rgba(187, 247, 208, 0.16), transparent 23%),
+        linear-gradient(115deg, #104b2b 0%, #12623e 58%, #087044 100%);
+    box-shadow: 0 10px 26px rgba(20, 83, 45, 0.13);
+}
+
+.profile-overview-card::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: 19%;
+    bottom: -205px;
+    border: 30px solid rgba(255, 255, 255, 0.045);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.profile-overview-card::after {
+    width: 250px;
+    height: 250px;
+    right: 4%;
+    top: -150px;
+    border-width: 34px;
+}
+
+.profile-overview-content {
+    gap: 25px;
+    width: 100%;
+}
+
+.profile-image-wrapper {
+    width: 124px;
+    height: 124px;
+    min-width: 124px;
+    border: 4px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+}
+
+.profile-overview-details {
+    padding: 3px 0;
+}
+
+.profile-status {
+    padding: 6px 11px;
+    margin-bottom: 11px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    letter-spacing: 0.2px;
+}
+
+.profile-overview-details h3 {
+    font-size: 27px;
+    letter-spacing: -0.55px;
+}
+
+.profile-overview-details > p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.profile-overview-meta {
+    gap: 10px;
+}
+
+.profile-overview-meta span {
+    padding: 8px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.09);
+    font-size: 11px;
+}
+
+/* Information sections */
+.profile-information-card {
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid #e7eee9;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-information-card:hover {
+    border-color: #dce9df;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+}
+
+.profile-section-heading {
+    margin-bottom: 20px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #edf2ee;
+}
+
+.profile-section-heading h5 {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.profile-section-heading h5 i {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 9px !important;
+    border-radius: 9px;
+    background: #eaf8ef;
+    color: #15803d;
+    font-size: 13px;
+}
+
+.profile-section-heading p {
+    margin-left: 41px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Detail tiles */
+.profile-detail-item {
+    min-height: 88px;
+    gap: 13px;
+    padding: 15px;
+    border: 1px solid #e9efeb;
+    border-radius: 11px;
+    background: #fbfdfb;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-detail-item:hover {
+    transform: translateY(-2px);
+    border-color: #cce8d4;
+    background: #f5fcf7;
+    box-shadow: 0 6px 16px rgba(21, 128, 61, 0.055);
+}
+
+.profile-detail-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 10px;
+    background: #e3f7e9;
+    color: #138044;
+    font-size: 15px;
+}
+
+.profile-detail-content {
+    gap: 6px;
+}
+
+.profile-detail-content span {
+    color: #84928a;
+    font-size: 10px;
+    letter-spacing: 0.25px;
+    text-transform: uppercase;
+}
+
+.profile-detail-content strong {
+    color: #263b30;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 650;
+}
+
+/* HR information note */
+.profile-note {
+    padding: 15px 17px;
+    margin-top: 2px;
+    border: 1px solid #dcebe1;
+    border-left: 4px solid #16a34a;
+    border-radius: 10px;
+    background: #f5fbf6;
+    color: #52665a;
+    font-size: 12px;
+}
+
+.profile-note i {
+    color: #168044;
+}
+
+/* Loading */
+.employee-profile-loading {
+    min-height: 440px;
+}
+
+.employee-profile-loading .spinner-border {
+    width: 2.2rem;
+    height: 2.2rem;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .profile-overview-card {
+        padding: 27px;
+    }
+
+    .profile-information-card {
+        padding: 22px;
+    }
+
+    .profile-detail-item {
+        min-height: 82px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .profile-overview-card {
+        min-height: auto;
+        padding: 23px;
+        border-radius: 13px;
+    }
+
+    .profile-image-wrapper {
+        width: 100px;
+        height: 100px;
+        min-width: 100px;
+    }
+
+    .profile-overview-details h3 {
+        font-size: 23px;
+    }
+
+    .profile-information-card {
+        padding: 19px;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .profile-overview-card {
+        padding: 19px;
+    }
+
+    .profile-overview-content {
+        gap: 15px;
+    }
+
+    .profile-image-wrapper {
+        width: 86px;
+        height: 86px;
+        min-width: 86px;
+    }
+
+    .profile-overview-details h3 {
+        font-size: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-overview-meta {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .profile-overview-meta span {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-information-card {
+        padding: 16px;
+        margin-bottom: 15px;
+    }
+
+    .profile-section-heading {
+        margin-bottom: 16px;
+    }
+
+    .profile-section-heading h5 {
+        font-size: 14px;
+    }
+
+    .profile-section-heading p {
+        margin-left: 0;
+    }
+
+    .profile-detail-item {
+        min-height: 76px;
+        padding: 12px;
+    }
+
+    .profile-note {
+        padding: 13px;
+        font-size: 11px;
+    }
+}

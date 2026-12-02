@@ -49,6 +49,7 @@ const EmployeeCreate = () => {
         setMessage("");
     };
 
+
     // ======================================================
     // SUBMIT EMPLOYEE
     // ======================================================
@@ -72,10 +73,7 @@ const EmployeeCreate = () => {
         }
 
         try {
-            const response = await api.post(
-                "/admin/employees",
-                form
-            );
+            const response = await api.post("/admin/employees", form);
 
             if (response.data.success) {
                 setMessage(
