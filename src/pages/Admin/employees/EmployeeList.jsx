@@ -122,6 +122,10 @@ const EmployeeList = () => {
             "bg-light text-dark";
     };
 
+    // NEW: detect if employee has statutory enrolment
+    const hasStatutory = (employee) =>
+        Boolean(employee.uan_number || employee.esi_number);
+
     const startRecord = pagination.total === 0
         ? 0
         : (pagination.current_page - 1) * pagination.per_page + 1;
@@ -427,8 +431,19 @@ const EmployeeList = () => {
                                                     </div>
 
                                                     <div>
-                                                        <div className="fw-semibold">
+                                                        <div className="fw-semibold d-flex align-items-center gap-2">
                                                             {employee.user?.name || "N/A"}
+
+                                                            {/* NEW: statutory badge */}
+                                                            {hasStatutory(employee) && (
+                                                                <span
+                                                                    className="badge bg-info-subtle text-info"
+                                                                    title="UAN / ESI enrolled"
+                                                                    style={{ fontSize: "10px" }}
+                                                                >
+                                                                    PF/ESI
+                                                                </span>
+                                                            )}
                                                         </div>
 
                                                         <small className="text-muted">

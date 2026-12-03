@@ -20,7 +20,7 @@ const Payslips = () => {
   };
 
   const formatDate = (date) => {
-    if (!date) return "-";
+    if (!date) return "—";
 
     return new Date(date).toLocaleDateString("en-IN", {
       day: "2-digit",
@@ -75,6 +75,7 @@ const Payslips = () => {
 
   useEffect(() => {
     fetchPayslips();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [year]);
 
   const handleDownload = async (payslip) => {
@@ -121,26 +122,58 @@ const Payslips = () => {
     }
   };
 
+  // ======================================================
+  // STATUS HANDLING
+  // Backend may send: paid | pending | processing
+  //               or: available | not_available
+  // ======================================================
+
   const getStatusClass = (status) => {
     const value = String(status || "").toLowerCase();
 
-    if (value === "paid") return "payslip-status-paid";
+    if (value === "paid" || value === "available")
+      return "payslip-status-paid";
     if (value === "pending") return "payslip-status-pending";
     if (value === "processing") return "payslip-status-processing";
 
     return "payslip-status-default";
   };
 
+  const getStatusLabel = (status) => {
+    const value = String(status || "").toLowerCase();
+
+    if (value === "available") return "Available";
+    if (value === "not_available") return "Not Available";
+    if (value === "paid") return "Paid";
+    if (value === "pending") return "Pending";
+    if (value === "processing") return "Processing";
+
+    return status || "Not specified";
+  };
+
+  const isPaidOrAvailable = (status) => {
+    const value = String(status || "").toLowerCase();
+    return value === "paid" || value === "available";
+  };
+
+  // ======================================================
+  // SUMMARY METRICS
+  // ======================================================
+
   const totalPayslips = payslips.length;
 
-  const paidPayslips = payslips.filter(
-    (item) => String(item.status).toLowerCase() === "paid"
+  const paidPayslips = payslips.filter((item) =>
+    isPaidOrAvailable(item.status)
   ).length;
 
   const totalNetSalary = payslips.reduce(
     (total, item) => total + Number(item.net_salary || 0),
     0
   );
+
+  // ======================================================
+  // UI
+  // ======================================================
 
   return (
     <div className="employee-payslips-page">
@@ -179,6 +212,7 @@ const Payslips = () => {
         </div>
       )}
 
+      {/* SUMMARY CARDS */}
       <div className="payslip-summary-grid">
         <div className="payslip-summary-card">
           <div className="payslip-summary-icon payslip-icon-green">
@@ -211,6 +245,7 @@ const Payslips = () => {
         </div>
       </div>
 
+      {/* LIST */}
       <div className="payslip-list-card">
         <div className="payslip-list-header">
           <div>
@@ -245,11 +280,11 @@ const Payslips = () => {
               <thead>
                 <tr>
                   <th>Month</th>
-                  <th>Salary Period</th>
+                  <th>Working<br />Days</th>
+                  <th>LOP<br />Days</th>
                   <th>Gross Salary</th>
                   <th>Deductions</th>
                   <th>Net Salary</th>
-                  <th>Payment Date</th>
                   <th>Status</th>
                   <th>Download</th>
                 </tr>
@@ -267,17 +302,17 @@ const Payslips = () => {
                       </div>
                     </td>
 
-                    <td>
-                      {payslip.period_start && payslip.period_end
-                        ? `${formatDate(payslip.period_start)} - ${formatDate(
-                            payslip.period_end
-                          )}`
-                        : payslip.salary_period || "-"}
-                    </td>
+                    <td>{payslip.working_days ?? "—"}</td>
+
+                    <td>{payslip.lop_days ?? "—"}</td>
 
                     <td>{formatCurrency(payslip.gross_salary)}</td>
 
-                    <td>{formatCurrency(payslip.total_deductions)}</td>
+                    <td>
+                      {formatCurrency(
+                        payslip.deductions ?? payslip.total_deductions
+                      )}
+                    </td>
 
                     <td>
                       <strong className="payslip-net-amount">
@@ -285,15 +320,13 @@ const Payslips = () => {
                       </strong>
                     </td>
 
-                    <td>{formatDate(payslip.payment_date)}</td>
-
                     <td>
                       <span
                         className={`payslip-status ${getStatusClass(
                           payslip.status
                         )}`}
                       >
-                        {payslip.status || "Not specified"}
+                        {getStatusLabel(payslip.status)}
                       </span>
                     </td>
 
@@ -302,8 +335,15 @@ const Payslips = () => {
                         type="button"
                         className="payslip-download-button"
                         onClick={() => handleDownload(payslip)}
-                        disabled={downloadingId === payslip.id}
-                        title="Download payslip PDF"
+                        disabled={
+                          downloadingId === payslip.id ||
+                          payslip.file_available === false
+                        }
+                        title={
+                          payslip.file_available === false
+                            ? "Payslip file not available"
+                            : "Download payslip PDF"
+                        }
                       >
                         {downloadingId === payslip.id ? (
                           <>

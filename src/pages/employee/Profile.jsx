@@ -13,6 +13,7 @@ const EmployeeProfile = () => {
 
     useEffect(() => {
         fetchProfile();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     // ======================================================
@@ -306,6 +307,66 @@ const EmployeeProfile = () => {
                     </div>
 
                 </div>
+            </div>
+
+            {/* NEW: STATUTORY & BANK DETAILS */}
+
+            <div className="profile-information-card">
+
+                <div className="profile-section-heading">
+                    <div>
+                        <h5>
+                            <i className="fas fa-bank me-2"></i>
+                            Statutory &amp; Bank Details
+                        </h5>
+
+                        <p>Your PF/ESI enrolment and salary account information</p>
+                    </div>
+                </div>
+
+                <div className="row g-3">
+
+                    <div className="col-lg-3 col-md-6">
+                        <DetailItem
+                            label="UAN Number"
+                            value={profile.uan_number}
+                            icon="fa-id-card"
+                        />
+                    </div>
+
+                    <div className="col-lg-3 col-md-6">
+                        <DetailItem
+                            label="ESI Number"
+                            value={profile.esi_number}
+                            icon="fa-shield-heart"
+                        />
+                    </div>
+
+                    <div className="col-lg-3 col-md-6">
+                        <DetailItem
+                            label="Bank Name"
+                            value={profile.bank_name}
+                            icon="fa-building-columns"
+                        />
+                    </div>
+
+                    <div className="col-lg-3 col-md-6">
+                        <DetailItem
+                            label="Account Number"
+                            value={profile.account_number}
+                            icon="fa-credit-card"
+                        />
+                    </div>
+
+                </div>
+
+                {!profile.uan_number && !profile.esi_number && (
+                    <div className="alert alert-light border small mb-0 mt-3">
+                        <i className="fas fa-info-circle me-2 text-muted"></i>
+                        You are not enrolled for PF/ESI statutory benefits.
+                        These fields are intentionally left blank on your payslips.
+                    </div>
+                )}
             </div>
 
             {/* EMERGENCY CONTACT */}

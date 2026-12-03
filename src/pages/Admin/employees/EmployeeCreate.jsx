@@ -19,6 +19,12 @@ const initialForm = {
     emergency_contact_name: "",
     emergency_contact_relationship: "",
     permanent_address: "",
+
+    // NEW — statutory + bank fields
+    uan_number: "",
+    esi_number: "",
+    bank_name: "",
+    account_number: "",
 };
 
 const EmployeeCreate = () => {
@@ -457,6 +463,124 @@ const EmployeeCreate = () => {
                 </div>
 
                 {/* ==========================================
+                    NEW: STATUTORY & BANK DETAILS
+                ========================================== */}
+
+                <div className="card border-0 shadow-sm mb-4">
+
+                    <div className="card-header bg-white py-3">
+                        <h5 className="fw-bold mb-0">
+                            <i className="bi bi-bank me-2 text-success"></i>
+                            Statutory &amp; Bank Details
+                        </h5>
+                    </div>
+
+                    <div className="card-body p-4">
+
+                        <div className="row g-3">
+
+                            {/* UAN Number */}
+
+                            <div className="col-md-6">
+                                <label className="form-label">
+                                    UAN Number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="uan_number"
+                                    className={`form-control ${fieldError("uan_number") ? "is-invalid" : ""}`}
+                                    value={form.uan_number}
+                                    onChange={handleChange}
+                                    placeholder="Universal Account Number (PF)"
+                                    maxLength={30}
+                                />
+
+                                <div className="invalid-feedback">
+                                    {fieldError("uan_number")}
+                                </div>
+
+                                <small className="text-muted">
+                                    Leave blank if not applicable.
+                                </small>
+                            </div>
+
+                            {/* ESI Number */}
+
+                            <div className="col-md-6">
+                                <label className="form-label">
+                                    ESI Number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="esi_number"
+                                    className={`form-control ${fieldError("esi_number") ? "is-invalid" : ""}`}
+                                    value={form.esi_number}
+                                    onChange={handleChange}
+                                    placeholder="Employee State Insurance number"
+                                    maxLength={30}
+                                />
+
+                                <div className="invalid-feedback">
+                                    {fieldError("esi_number")}
+                                </div>
+
+                                <small className="text-muted">
+                                    Leave blank if not applicable.
+                                </small>
+                            </div>
+
+                            {/* Bank Name */}
+
+                            <div className="col-md-6">
+                                <label className="form-label">
+                                    Bank Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="bank_name"
+                                    className={`form-control ${fieldError("bank_name") ? "is-invalid" : ""}`}
+                                    value={form.bank_name}
+                                    onChange={handleChange}
+                                    placeholder="e.g. HDFC Bank"
+                                    maxLength={120}
+                                />
+
+                                <div className="invalid-feedback">
+                                    {fieldError("bank_name")}
+                                </div>
+                            </div>
+
+                            {/* Account Number */}
+
+                            <div className="col-md-6">
+                                <label className="form-label">
+                                    Account Number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="account_number"
+                                    className={`form-control ${fieldError("account_number") ? "is-invalid" : ""}`}
+                                    value={form.account_number}
+                                    onChange={handleChange}
+                                    placeholder="e.g. 50100123456789"
+                                    maxLength={40}
+                                />
+
+                                <div className="invalid-feedback">
+                                    {fieldError("account_number")}
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                {/* ==========================================
                     EMERGENCY CONTACT INFORMATION
                 ========================================== */}
 
@@ -515,7 +639,7 @@ const EmployeeCreate = () => {
                                 </div>
                             </div>
 
-                            {/* NEW: Relationship */}
+                            {/* Relationship */}
 
                             <div className="col-md-4">
                                 <label className="form-label">

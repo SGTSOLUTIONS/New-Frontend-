@@ -248,6 +248,49 @@ const EmployeeDetails = () => {
                 </div>
             </div>
 
+            {/* NEW: Statutory & Bank Details */}
+            <div className="card border-0 shadow-sm mb-4">
+                <div className="card-header bg-white py-3">
+                    <h5 className="fw-bold mb-0">
+                        <i className="bi bi-bank me-2 text-success"></i>
+                        Statutory &amp; Bank Details
+                    </h5>
+                </div>
+
+                <div className="card-body p-4">
+                    <div className="row">
+                        <InfoItem
+                            label="UAN Number"
+                            value={employee.uan_number}
+                        />
+
+                        <InfoItem
+                            label="ESI Number"
+                            value={employee.esi_number}
+                        />
+
+                        <InfoItem
+                            label="Bank Name"
+                            value={employee.bank_name}
+                        />
+
+                        <InfoItem
+                            label="Account Number"
+                            value={employee.account_number}
+                        />
+                    </div>
+
+                    {!employee.uan_number && !employee.esi_number && (
+                        <div className="alert alert-light border small mb-0 mt-2">
+                            <i className="bi bi-info-circle me-2 text-muted"></i>
+                            This employee is not enrolled for PF/ESI statutory
+                            benefits. UAN and ESI fields are intentionally left
+                            blank on their payslips.
+                        </div>
+                    )}
+                </div>
+            </div>
+
             {/* Emergency Contact Information */}
             <div className="card border-0 shadow-sm mb-4">
                 <div className="card-header bg-white py-3">
@@ -270,7 +313,6 @@ const EmployeeDetails = () => {
                             value={employee.emergency_contact}
                         />
 
-                        {/* Newly added relationship field */}
                         <InfoItem
                             label="Relationship"
                             value={employee.emergency_contact_relationship}
