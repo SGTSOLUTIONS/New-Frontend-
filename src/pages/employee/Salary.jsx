@@ -17,6 +17,7 @@ const EmployeeSalary = () => {
         pf_deduction: 0,
         esi_deduction: 0,
         professional_tax: 0,
+        lop: 0, // <-- ADDED LOP
         other_deductions: 0,
         gross_salary: 0,
         total_deductions: 0,
@@ -95,6 +96,8 @@ const EmployeeSalary = () => {
         { label: "Provident Fund (PF)", value: salary.pf_deduction },
         { label: "Employee State Insurance (ESI)", value: salary.esi_deduction },
         { label: "Professional Tax", value: salary.professional_tax },
+        // ADDED LOP HERE
+        { label: "Loss of Pay (LOP)", value: salary.lop, isRed: true }, 
         { label: "Other Deductions", value: salary.other_deductions },
     ];
 
@@ -281,8 +284,12 @@ const EmployeeSalary = () => {
                                 <div className="salary-component-list">
                                     {deductions.map((item) => (
                                         <div className="salary-component-item" key={item.label}>
-                                            <span>{item.label}</span>
-                                            <strong>{formatCurrency(item.value)}</strong>
+                                            <span className={item.isRed ? "text-danger fw-bold" : ""}>
+                                                {item.label}
+                                            </span>
+                                            <strong className={item.isRed ? "text-danger" : ""}>
+                                                {formatCurrency(item.value)}
+                                            </strong>
                                         </div>
                                     ))}
                                 </div>
@@ -353,18 +360,28 @@ const EmployeeSalary = () => {
                                     </thead>
 
                                     <tbody>
-                                        {salaryHistory.map((record, index) => (
-                                            <tr key={record.id || index}>
-                                                <td>
-                                                    <strong>{formatDate(record.effective_from)}</strong>
-                                                </td>
-                                                <td>{record.effective_to ? formatDate(record.effective_to) : "Currently applicable"}</td>
-                                                <td>{formatCurrency(record.basic_salary)}</td>
-                                                <td>{formatCurrency(record.gross_salary)}</td>
-                                                <td>{formatCurrency(record.total_deductions)}</td>
-                                                <td className="salary-net-value">{formatCurrency(record.net_salary)}</td>
-                                            </tr>
-                                        ))}
+                                        {salaryHistory.map((record, index) => {
+                                            // Calculate deductions manually just in case API doesn't send the total
+                                            const historyDeductions = 
+                                                Number(record.pf || 0) + 
+                                                Number(record.esi || 0) + 
+                                                Number(record.professional_tax || 0) + 
+                                                Number(record.lop || 0) + 
+                                                Number(record.other_deductions || 0);
+
+                                            return (
+                                                <tr key={record.id || index}>
+                                                    <td>
+                                                        <strong>{formatDate(record.effective_from)}</strong>
+                                                    </td>
+                                                    <td>{record.effective_to ? formatDate(record.effective_to) : "Currently applicable"}</td>
+                                                    <td>{formatCurrency(record.basic_salary)}</td>
+                                                    <td>{formatCurrency(record.gross_salary)}</td>
+                                                    <td>{formatCurrency(record.total_deductions || historyDeductions)}</td>
+                                                    <td className="salary-net-value">{formatCurrency(record.net_salary)}</td>
+                                                </tr>
+                                            );
+                                        })}
                                     </tbody>
                                 </table>
                             </div>

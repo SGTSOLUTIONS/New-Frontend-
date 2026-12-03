@@ -24,6 +24,7 @@ const SalaryDetails = () => {
         pf: "",
         esi: "",
         professional_tax: "",
+        lop: "", // <-- ADDED LOP
         other_deductions: "",
         effective_from: new Date().toLocaleDateString("en-CA"),
         effective_to: "",
@@ -148,6 +149,7 @@ const SalaryDetails = () => {
         ? Number(currentSalary.pf || 0) +
           Number(currentSalary.esi || 0) +
           Number(currentSalary.professional_tax || 0) +
+          Number(currentSalary.lop || 0) + // <-- ADDED LOP
           Number(currentSalary.other_deductions || 0)
         : 0;
 
@@ -193,6 +195,7 @@ const SalaryDetails = () => {
                         pf: salaryForm.pf,
                         esi: salaryForm.esi,
                         professional_tax: salaryForm.professional_tax,
+                        lop: salaryForm.lop, // <-- ADDED LOP
                         other_deductions: salaryForm.other_deductions,
                         effective_from: salaryForm.effective_from,
                         effective_to: salaryForm.effective_to || null,
@@ -238,6 +241,7 @@ const SalaryDetails = () => {
             pf: salary.pf ?? "0",
             esi: salary.esi ?? "0",
             professional_tax: salary.professional_tax ?? "0",
+            lop: salary.lop ?? "0", // <-- ADDED LOP
             other_deductions: salary.other_deductions ?? "0",
             effective_from: String(salary.effective_from || "").slice(0, 10),
             effective_to: salary.effective_to
@@ -624,6 +628,7 @@ const SalaryDetails = () => {
                                             ["pf", "Provident Fund (PF)"],
                                             ["esi", "ESI"],
                                             ["professional_tax", "Professional Tax"],
+                                            ["lop", "Loss of Pay (LOP)"], // <-- ADDED LOP INPUT
                                             ["other_deductions", "Other Deductions"],
                                         ].map(([name, label]) => (
                                             <div className="col-md-3" key={name}>
@@ -807,6 +812,12 @@ const SalaryDetails = () => {
                                                         </td>
                                                     </tr>
                                                     <tr>
+                                                        <td className="text-danger fw-semibold">Loss of Pay (LOP)</td>
+                                                        <td className="text-end fw-semibold text-danger">
+                                                            {currency(currentSalary.lop)}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
                                                         <td>Other Deductions</td>
                                                         <td className="text-end fw-semibold">
                                                             {currency(currentSalary.other_deductions)}
@@ -930,10 +941,12 @@ const SalaryDetails = () => {
                                         </tr>
                                     ) : (
                                         salaries.map((salary, index) => {
+                                            // ADDED LOP TO HISTORY CALCULATION
                                             const deductions =
                                                 Number(salary.pf || 0) +
                                                 Number(salary.esi || 0) +
                                                 Number(salary.professional_tax || 0) +
+                                                Number(salary.lop || 0) + 
                                                 Number(salary.other_deductions || 0);
 
                                             return (
