@@ -30,6 +30,14 @@ const EmployeeEdit = () => {
         account_number: "",
     });
 
+    // NEW — Password States
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+
+    // Show/hide password controls
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [errors, setErrors] = useState({});
@@ -51,7 +59,6 @@ const EmployeeEdit = () => {
             if (!employee) {
                 throw new Error("Employee information not found.");
             }
-
 
             setForm({
                 name: employee.user?.name || "",
@@ -129,7 +136,6 @@ const EmployeeEdit = () => {
         setErrorMessage("");
     };
 
-
     // ======================================================
     // SUBMIT EMPLOYEE UPDATE
     // ======================================================
@@ -142,8 +148,27 @@ const EmployeeEdit = () => {
         setMessage("");
         setErrorMessage("");
 
+        // Validate passwords if one is entered
+        if (password && password !== confirmPassword) {
+            setErrorMessage("Passwords do not match.");
+            setSaving(false);
+            return;
+        }
+
+        if (password && password.length < 8) {
+            setErrorMessage("Password must be at least 8 characters.");
+            setSaving(false);
+            return;
+        }
+
         try {
-            const response = await api.put(`/admin/employees/${id}`, form);
+            // Create payload, include password only if typed
+            const payload = { ...form };
+            if (password.trim() !== "") {
+                payload.password = password;
+            }
+
+            const response = await api.put(`/admin/employees/${id}`, payload);
 
             if (response.data?.success) {
                 setMessage(
@@ -151,6 +176,11 @@ const EmployeeEdit = () => {
                     "Employee updated successfully."
                 );
 
+                // Clear password fields on success
+                setPassword("");
+                setConfirmPassword("");
+                
+                // Refresh data
                 await fetchEmployee();
             }
         } catch (error) {
@@ -604,9 +634,84 @@ const EmployeeEdit = () => {
                                     placeholder="e.g. 50100123456789"
                                     maxLength={40}
                                 />
-
+                                
                                 <div className="invalid-feedback">
                                     {fieldError("account_number")}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                {/* ==========================================
+                    CHANGE PASSWORD
+                ========================================== */}
+
+                <div className="card border-0 shadow-sm mb-4">
+                    <div className="card-header bg-white py-3">
+                        <h5 className="fw-bold mb-0">
+                            <i className="fas fa-shield-alt me-2 text-success"></i>
+                            Change Password
+                        </h5>
+                    </div>
+
+                    <div className="card-body p-4">
+                        <div className="row g-3">
+                            
+                            {/* New Password */}
+                            <div className="col-md-6">
+                                <label className="form-label">
+                                    New Password
+                                </label>
+                                <div className="input-group">
+                                    <input
+                                        type={showPassword ? "text" : "password"}
+                                        name="password"
+                                        className={`form-control ${fieldError("password") ? "is-invalid" : ""}`}
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        placeholder="Leave blank to keep current password"
+                                    />
+                                    <button
+                                        className="btn btn-outline-secondary bg-light border"
+                                        type="button"
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        style={{ borderLeft: "none" }}
+                                    >
+                                        <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'} text-muted`}></i>
+                                    </button>
+                                    <div className="invalid-feedback">
+                                        {fieldError("password")}
+                                    </div>
+                                </div>
+                                <small className="text-muted mt-2 d-block">
+                                    Minimum 8 characters
+                                </small>
+                            </div>
+
+                            {/* Confirm Password */}
+                            <div className="col-md-6">
+                                <label className="form-label">
+                                    Confirm New Password
+                                </label>
+                                <div className="input-group">
+                                    <input
+                                        type={showConfirmPassword ? "text" : "password"}
+                                        name="confirmPassword"
+                                        className="form-control"
+                                        value={confirmPassword}
+                                        onChange={(e) => setConfirmPassword(e.target.value)}
+                                        placeholder="Confirm new password"
+                                    />
+                                    <button
+                                        className="btn btn-outline-secondary bg-light border"
+                                        type="button"
+                                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                        style={{ borderLeft: "none" }}
+                                    >
+                                        <i className={`fas ${showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'} text-muted`}></i>
+                                    </button>
                                 </div>
                             </div>
 
