@@ -17,7 +17,7 @@ const EmployeeSalary = () => {
         pf_deduction: 0,
         esi_deduction: 0,
         professional_tax: 0,
-        lop: 0, // <-- ADDED LOP
+        lop: 0, 
         other_deductions: 0,
         gross_salary: 0,
         total_deductions: 0,
@@ -28,6 +28,10 @@ const EmployeeSalary = () => {
     const [employee, setEmployee] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    // ADDED: State for the Modal
+    const [selectedRevision, setSelectedRevision] = useState(null);
+    const [showModal, setShowModal] = useState(false);
 
     useEffect(() => {
         fetchSalary();
@@ -96,7 +100,6 @@ const EmployeeSalary = () => {
         { label: "Provident Fund (PF)", value: salary.pf_deduction },
         { label: "Employee State Insurance (ESI)", value: salary.esi_deduction },
         { label: "Professional Tax", value: salary.professional_tax },
-        // ADDED LOP HERE
         { label: "Loss of Pay (LOP)", value: salary.lop, isRed: true }, 
         { label: "Other Deductions", value: salary.other_deductions },
     ];
@@ -356,6 +359,7 @@ const EmployeeSalary = () => {
                                             <th>Gross Salary</th>
                                             <th>Deductions</th>
                                             <th>Net Salary</th>
+                                            <th className="text-center">Actions</th> {/* ADDED */}
                                         </tr>
                                     </thead>
 
@@ -363,8 +367,8 @@ const EmployeeSalary = () => {
                                         {salaryHistory.map((record, index) => {
                                             // Calculate deductions manually just in case API doesn't send the total
                                             const historyDeductions = 
-                                                Number(record.pf || 0) + 
-                                                Number(record.esi || 0) + 
+                                                Number(record.pf_deduction || record.pf || 0) + 
+                                                Number(record.esi_deduction || record.esi || 0) + 
                                                 Number(record.professional_tax || 0) + 
                                                 Number(record.lop || 0) + 
                                                 Number(record.other_deductions || 0);
@@ -379,6 +383,20 @@ const EmployeeSalary = () => {
                                                     <td>{formatCurrency(record.gross_salary)}</td>
                                                     <td>{formatCurrency(record.total_deductions || historyDeductions)}</td>
                                                     <td className="salary-net-value">{formatCurrency(record.net_salary)}</td>
+                                                    
+                                                    {/* ADDED DETAILS BUTTON */}
+                                                    <td className="text-center">
+                                                        <button 
+                                                            type="button" 
+                                                            className="btn btn-sm btn-outline-primary"
+                                                            onClick={() => {
+                                                                setSelectedRevision(record);
+                                                                setShowModal(true);
+                                                            }}
+                                                        >
+                                                            Details
+                                                        </button>
+                                                    </td>
                                                 </tr>
                                             );
                                         })}
@@ -394,6 +412,124 @@ const EmployeeSalary = () => {
                         )}
                     </div>
                 </>
+            )}
+
+            {/* ==========================================
+                DETAILS MODAL
+            ========================================== */}
+            {showModal && selectedRevision && (
+                <div 
+                    className="modal fade show d-block" 
+                    style={{ backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1050 }} 
+                    tabIndex="-1"
+                >
+                    <div className="modal-dialog modal-dialog-centered">
+                        <div className="modal-content border-0 shadow">
+                            <div className="modal-header bg-light border-0">
+                                <h5 className="modal-title fw-bold">
+                                    Salary Breakdown: {formatDate(selectedRevision.effective_from)}
+                                </h5>
+                                <button 
+                                    type="button" 
+                                    className="btn-close" 
+                                    onClick={() => setShowModal(false)}
+                                ></button>
+                            </div>
+                            
+                            <div className="modal-body p-4">
+                                <div className="row g-4">
+                                    {/* Earnings Column */}
+                                    <div className="col-md-6">
+                                        <h6 className="text-success fw-bold mb-3 border-bottom pb-2">Earnings</h6>
+                                        
+                                        <div className="d-flex justify-content-between mb-2">
+                                            <span className="text-muted">Basic Salary</span>
+                                            <strong>{formatCurrency(selectedRevision.basic_salary)}</strong>
+                                        </div>
+                                        <div className="d-flex justify-content-between mb-2">
+                                            <span className="text-muted">HRA</span>
+                                            <strong>{formatCurrency(selectedRevision.hra)}</strong>
+                                        </div>
+                                        <div className="d-flex justify-content-between mb-2">
+                                            <span className="text-muted">Conveyance Allowance</span>
+                                            <strong>{formatCurrency(selectedRevision.conveyance_allowance)}</strong>
+                                        </div>
+                                        <div className="d-flex justify-content-between mb-2">
+                                            <span className="text-muted">Medical Allowance</span>
+                                            <strong>{formatCurrency(selectedRevision.medical_allowance)}</strong>
+                                        </div>
+                                        <div className="d-flex justify-content-between mb-2">
+                                            <span className="text-muted">Other Allowances</span>
+                                            <strong>{formatCurrency(selectedRevision.other_allowances)}</strong>
+                                        </div>
+                                        
+                                        <hr />
+                                        <div className="d-flex justify-content-between text-success fw-bold fs-6">
+                                            <span>Gross Total</span>
+                                            <span>{formatCurrency(selectedRevision.gross_salary)}</span>
+                                        </div>
+                                    </div>
+
+                                    {/* Deductions Column */}
+                                    <div className="col-md-6">
+                                        <h6 className="text-danger fw-bold mb-3 border-bottom pb-2">Deductions</h6>
+                                        
+                                        <div className="d-flex justify-content-between mb-2">
+                                            <span className="text-muted">Provident Fund (PF)</span>
+                                            <strong>{formatCurrency(selectedRevision.pf_deduction || selectedRevision.pf)}</strong>
+                                        </div>
+                                        <div className="d-flex justify-content-between mb-2">
+                                            <span className="text-muted">ESI</span>
+                                            <strong>{formatCurrency(selectedRevision.esi_deduction || selectedRevision.esi)}</strong>
+                                        </div>
+                                        <div className="d-flex justify-content-between mb-2">
+                                            <span className="text-muted">Professional Tax</span>
+                                            <strong>{formatCurrency(selectedRevision.professional_tax)}</strong>
+                                        </div>
+                                        <div className="d-flex justify-content-between mb-2 text-danger">
+                                            <span>Loss of Pay (LOP)</span>
+                                            <strong>{formatCurrency(selectedRevision.lop)}</strong>
+                                        </div>
+                                        <div className="d-flex justify-content-between mb-2">
+                                            <span className="text-muted">Other Deductions</span>
+                                            <strong>{formatCurrency(selectedRevision.other_deductions)}</strong>
+                                        </div>
+                                        
+                                        <hr />
+                                        <div className="d-flex justify-content-between text-danger fw-bold fs-6">
+                                            <span>Total Deductions</span>
+                                            <span>
+                                                {formatCurrency(
+                                                    Number(selectedRevision.pf_deduction || selectedRevision.pf || 0) + 
+                                                    Number(selectedRevision.esi_deduction || selectedRevision.esi || 0) + 
+                                                    Number(selectedRevision.professional_tax || 0) + 
+                                                    Number(selectedRevision.lop || 0) + 
+                                                    Number(selectedRevision.other_deductions || 0)
+                                                )}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Net Salary Summary */}
+                                <div className="alert alert-success mt-4 mb-0 d-flex justify-content-between align-items-center border-0 shadow-sm">
+                                    <span className="fw-bold fs-6">Net Monthly Salary</span>
+                                    <span className="fw-bold fs-4">{formatCurrency(selectedRevision.net_salary)}</span>
+                                </div>
+                            </div>
+                            
+                            <div className="modal-footer border-0 bg-light">
+                                <button 
+                                    type="button" 
+                                    className="btn btn-secondary px-4" 
+                                    onClick={() => setShowModal(false)}
+                                >
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             )}
 
         </div>
