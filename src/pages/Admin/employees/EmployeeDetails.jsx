@@ -110,7 +110,7 @@ const EmployeeDetails = () => {
                     className="btn btn-secondary"
                     onClick={() => navigate("/dashboard/employees")}
                 >
-                    <i className="bi bi-arrow-left me-2"></i>
+                    <i className="fas fa-arrow-left me-2"></i>
                     Back to Employees
                 </button>
             </div>
@@ -149,7 +149,7 @@ const EmployeeDetails = () => {
                         className="btn btn-outline-secondary"
                         onClick={() => navigate("/dashboard/employees")}
                     >
-                        <i className="bi bi-arrow-left me-2"></i>
+                        <i className="fas fa-arrow-left me-2"></i>
                         Back
                     </button>
 
@@ -159,7 +159,7 @@ const EmployeeDetails = () => {
                             navigate(`/dashboard/employees/${employee.id}/edit`)
                         }
                     >
-                        <i className="bi bi-pencil me-2"></i>
+                        <i className="fas fa-edit me-2"></i>
                         Edit Employee
                     </button>
                 </div>
@@ -210,7 +210,7 @@ const EmployeeDetails = () => {
             <div className="card border-0 shadow-sm mb-4">
                 <div className="card-header bg-white py-3">
                     <h5 className="fw-bold mb-0">
-                        <i className="bi bi-person me-2 text-success"></i>
+                        <i className="fas fa-user me-2 text-success"></i>
                         Personal Information
                     </h5>
                 </div>
@@ -231,7 +231,7 @@ const EmployeeDetails = () => {
             <div className="card border-0 shadow-sm mb-4">
                 <div className="card-header bg-white py-3">
                     <h5 className="fw-bold mb-0">
-                        <i className="bi bi-briefcase me-2 text-success"></i>
+                        <i className="fas fa-briefcase me-2 text-success"></i>
                         Employment Information
                     </h5>
                 </div>
@@ -248,11 +248,11 @@ const EmployeeDetails = () => {
                 </div>
             </div>
 
-            {/* NEW: Statutory & Bank Details */}
+            {/* Statutory & Bank Details */}
             <div className="card border-0 shadow-sm mb-4">
                 <div className="card-header bg-white py-3">
                     <h5 className="fw-bold mb-0">
-                        <i className="bi bi-bank me-2 text-success"></i>
+                        <i className="fas fa-university me-2 text-success"></i>
                         Statutory &amp; Bank Details
                     </h5>
                 </div>
@@ -282,7 +282,7 @@ const EmployeeDetails = () => {
 
                     {!employee.uan_number && !employee.esi_number && (
                         <div className="alert alert-light border small mb-0 mt-2">
-                            <i className="bi bi-info-circle me-2 text-muted"></i>
+                            <i className="fas fa-info-circle me-2 text-muted"></i>
                             This employee is not enrolled for PF/ESI statutory
                             benefits. UAN and ESI fields are intentionally left
                             blank on their payslips.
@@ -295,7 +295,7 @@ const EmployeeDetails = () => {
             <div className="card border-0 shadow-sm mb-4">
                 <div className="card-header bg-white py-3">
                     <h5 className="fw-bold mb-0">
-                        <i className="bi bi-telephone me-2 text-success"></i>
+                        <i className="fas fa-phone-volume me-2 text-success"></i>
                         Emergency Contact Information
                     </h5>
                 </div>
@@ -331,7 +331,7 @@ const EmployeeDetails = () => {
             <div className="card border-0 shadow-sm mb-4">
                 <div className="card-header bg-white py-3">
                     <h5 className="fw-bold mb-0">
-                        <i className="bi bi-currency-rupee me-2 text-success"></i>
+                        <i className="fas fa-money-check-alt me-2 text-success"></i>
                         Salary History
                     </h5>
                 </div>
@@ -339,7 +339,7 @@ const EmployeeDetails = () => {
                 <div className="card-body p-0">
                     {salaries.length === 0 ? (
                         <div className="text-center py-5">
-                            <i className="bi bi-wallet2 fs-1 text-muted"></i>
+                            <i className="fas fa-wallet fs-1 text-muted mb-2"></i>
                             <h6 className="mt-2">
                                 No Salary Records
                             </h6>
@@ -404,7 +404,7 @@ const EmployeeDetails = () => {
                     className="btn btn-outline-success"
                     onClick={fetchEmployee}
                 >
-                    <i className="bi bi-arrow-clockwise me-2"></i>
+                    <i className="fas fa-sync-alt me-2"></i>
                     Refresh Details
                 </button>
             </div>

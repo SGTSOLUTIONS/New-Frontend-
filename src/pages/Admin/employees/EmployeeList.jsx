@@ -122,7 +122,7 @@ const EmployeeList = () => {
             "bg-light text-dark";
     };
 
-    // NEW: detect if employee has statutory enrolment
+    // Detect if employee has statutory enrolment
     const hasStatutory = (employee) =>
         Boolean(employee.uan_number || employee.esi_number);
 
@@ -156,7 +156,7 @@ const EmployeeList = () => {
                     className="btn btn-success"
                     onClick={() => navigate("/dashboard/employees/create")}
                 >
-                    <i className="bi bi-person-plus me-2"></i>
+                    <i className="fas fa-user-plus me-2"></i>
                     Add Employee
                 </button>
 
@@ -170,7 +170,7 @@ const EmployeeList = () => {
                         <div className="card-body d-flex align-items-center gap-3">
 
                             <div className="rounded-circle bg-success-subtle text-success p-3">
-                                <i className="bi bi-people fs-4"></i>
+                                <i className="fas fa-users fs-4"></i>
                             </div>
 
                             <div>
@@ -192,7 +192,7 @@ const EmployeeList = () => {
                         <div className="card-body d-flex align-items-center gap-3">
 
                             <div className="rounded-circle bg-primary-subtle text-primary p-3">
-                                <i className="bi bi-person-check fs-4"></i>
+                                <i className="fas fa-user-check fs-4"></i>
                             </div>
 
                             <div>
@@ -217,7 +217,7 @@ const EmployeeList = () => {
                         <div className="card-body d-flex align-items-center gap-3">
 
                             <div className="rounded-circle bg-warning-subtle text-warning p-3">
-                                <i className="bi bi-list-check fs-4"></i>
+                                <i className="fas fa-list-check fs-4"></i>
                             </div>
 
                             <div>
@@ -252,7 +252,7 @@ const EmployeeList = () => {
 
                                 <div className="input-group">
                                     <span className="input-group-text bg-white">
-                                        <i className="bi bi-search"></i>
+                                        <i className="fas fa-search text-muted"></i>
                                     </span>
 
                                     <input
@@ -307,7 +307,7 @@ const EmployeeList = () => {
                                     type="submit"
                                     className="btn btn-success flex-fill"
                                 >
-                                    <i className="bi bi-funnel me-1"></i>
+                                    <i className="fas fa-filter me-1"></i>
                                     Apply
                                 </button>
 
@@ -316,7 +316,7 @@ const EmployeeList = () => {
                                     className="btn btn-outline-secondary"
                                     onClick={handleReset}
                                 >
-                                    <i className="bi bi-arrow-counterclockwise"></i>
+                                    <i className="fas fa-undo"></i>
                                 </button>
                             </div>
 
@@ -342,7 +342,7 @@ const EmployeeList = () => {
                         onClick={fetchEmployees}
                         disabled={loading}
                     >
-                        <i className={`bi bi-arrow-clockwise me-1 ${loading ? "spin" : ""}`}></i>
+                        <i className={`fas fa-sync-alt me-1 ${loading ? "fa-spin" : ""}`}></i>
                         Refresh
                     </button>
 
@@ -387,7 +387,7 @@ const EmployeeList = () => {
                                 ) : employees.length === 0 ? (
                                     <tr>
                                         <td colSpan="8" className="text-center py-5">
-                                            <i className="bi bi-people fs-1 text-muted"></i>
+                                            <i className="fas fa-users fs-1 text-muted"></i>
 
                                             <h6 className="mt-2">
                                                 No Employees Found
@@ -434,7 +434,7 @@ const EmployeeList = () => {
                                                         <div className="fw-semibold d-flex align-items-center gap-2">
                                                             {employee.user?.name || "N/A"}
 
-                                                            {/* NEW: statutory badge */}
+                                                            {/* Statutory badge */}
                                                             {hasStatutory(employee) && (
                                                                 <span
                                                                     className="badge bg-info-subtle text-info"
@@ -482,22 +482,22 @@ const EmployeeList = () => {
 
                                                 <div className="d-flex justify-content-center gap-2">
 
+                                                    {/* FIXED VIEW BUTTON */}
                                                     <button
                                                         type="button"
-                                                        className="btn btn-sm btn-outline-primary"
-                                                        title="View Employee"
+                                                        className="btn btn-sm btn-outline-primary d-flex align-items-center"
                                                         onClick={() => navigate(`/dashboard/employees/${employee.id}`)}
                                                     >
-                                                        <i className="bi bi-eye"></i>
+                                                        <i className="fas fa-eye me-1"></i> View
                                                     </button>
 
+                                                    {/* FIXED EDIT BUTTON */}
                                                     <button
                                                         type="button"
-                                                        className="btn btn-sm btn-outline-success"
-                                                        title="Edit Employee"
+                                                        className="btn btn-sm btn-outline-success d-flex align-items-center"
                                                         onClick={() => navigate(`/dashboard/employees/${employee.id}/edit`)}
                                                     >
-                                                        <i className="bi bi-pencil"></i>
+                                                        <i className="fas fa-edit me-1"></i> Edit
                                                     </button>
 
                                                 </div>

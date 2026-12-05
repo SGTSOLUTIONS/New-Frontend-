@@ -35,6 +35,10 @@ const EmployeeCreate = () => {
     const [errors, setErrors] = useState({});
     const [message, setMessage] = useState("");
 
+    // Password Visibility States
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
     // ======================================================
     // HANDLE INPUT CHANGE
     // ======================================================
@@ -141,7 +145,7 @@ const EmployeeCreate = () => {
                     className="btn btn-outline-secondary"
                     onClick={() => navigate(-1)}
                 >
-                    <i className="bi bi-arrow-left me-2"></i>
+                    <i className="fas fa-arrow-left me-2"></i>
                     Back
                 </button>
 
@@ -158,6 +162,7 @@ const EmployeeCreate = () => {
                     } alert-dismissible fade show`}
                     role="alert"
                 >
+                    <i className={`fas ${Object.keys(errors).length > 0 ? 'fa-exclamation-circle' : 'fa-check-circle'} me-2`}></i>
                     {message}
 
                     <button
@@ -178,7 +183,7 @@ const EmployeeCreate = () => {
 
                     <div className="card-header bg-white py-3">
                         <h5 className="fw-bold mb-0">
-                            <i className="bi bi-person-lock me-2 text-success"></i>
+                            <i className="fas fa-user-lock me-2 text-success"></i>
                             Login Account Information
                         </h5>
                     </div>
@@ -188,135 +193,70 @@ const EmployeeCreate = () => {
                         <div className="row g-3">
 
                             {/* Employee Name */}
-
                             <div className="col-md-6">
-                                <label className="form-label">
-                                    Employee Name <span className="text-danger">*</span>
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="name"
-                                    className={`form-control ${fieldError("name") ? "is-invalid" : ""}`}
-                                    value={form.name}
-                                    onChange={handleChange}
-                                    placeholder="Enter employee name"
-                                    required
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("name")}
+                                <label className="form-label">Employee Name <span className="text-danger">*</span></label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-user text-muted"></i></span>
+                                    <input type="text" name="name" className={`form-control ${fieldError("name") ? "is-invalid" : ""}`} value={form.name} onChange={handleChange} placeholder="Enter employee name" required />
+                                    <div className="invalid-feedback">{fieldError("name")}</div>
                                 </div>
                             </div>
 
                             {/* Email */}
-
                             <div className="col-md-6">
-                                <label className="form-label">
-                                    Email Address <span className="text-danger">*</span>
-                                </label>
-
-                                <input
-                                    type="email"
-                                    name="email"
-                                    className={`form-control ${fieldError("email") ? "is-invalid" : ""}`}
-                                    value={form.email}
-                                    onChange={handleChange}
-                                    placeholder="employee@example.com"
-                                    required
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("email")}
+                                <label className="form-label">Email Address <span className="text-danger">*</span></label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-envelope text-muted"></i></span>
+                                    <input type="email" name="email" className={`form-control ${fieldError("email") ? "is-invalid" : ""}`} value={form.email} onChange={handleChange} placeholder="employee@example.com" required />
+                                    <div className="invalid-feedback">{fieldError("email")}</div>
                                 </div>
                             </div>
 
                             {/* Password */}
-
                             <div className="col-md-6">
-                                <label className="form-label">
-                                    Password <span className="text-danger">*</span>
-                                </label>
-
-                                <input
-                                    type="password"
-                                    name="password"
-                                    className={`form-control ${fieldError("password") ? "is-invalid" : ""}`}
-                                    value={form.password}
-                                    onChange={handleChange}
-                                    placeholder="Minimum 8 characters"
-                                    minLength="8"
-                                    required
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("password")}
+                                <label className="form-label">Password <span className="text-danger">*</span></label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-lock text-muted"></i></span>
+                                    <input type={showPassword ? "text" : "password"} name="password" className={`form-control ${fieldError("password") ? "is-invalid" : ""}`} value={form.password} onChange={handleChange} placeholder="Minimum 8 characters" minLength="8" required />
+                                    <button className="btn btn-outline-secondary bg-light border" type="button" onClick={() => setShowPassword(!showPassword)} style={{ borderLeft: "none" }}>
+                                        <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'} text-muted`}></i>
+                                    </button>
+                                    <div className="invalid-feedback">{fieldError("password")}</div>
                                 </div>
                             </div>
 
                             {/* Confirm Password */}
-
                             <div className="col-md-6">
-                                <label className="form-label">
-                                    Confirm Password <span className="text-danger">*</span>
-                                </label>
-
-                                <input
-                                    type="password"
-                                    name="password_confirmation"
-                                    className={`form-control ${fieldError("password_confirmation") ? "is-invalid" : ""}`}
-                                    value={form.password_confirmation}
-                                    onChange={handleChange}
-                                    placeholder="Re-enter password"
-                                    minLength="8"
-                                    required
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("password_confirmation") ||
-                                        (form.password_confirmation &&
-                                        form.password !== form.password_confirmation
-                                            ? "Passwords do not match."
-                                            : "")}
+                                <label className="form-label">Confirm Password <span className="text-danger">*</span></label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-lock text-muted"></i></span>
+                                    <input type={showConfirmPassword ? "text" : "password"} name="password_confirmation" className={`form-control ${fieldError("password_confirmation") ? "is-invalid" : ""}`} value={form.password_confirmation} onChange={handleChange} placeholder="Re-enter password" minLength="8" required />
+                                    <button className="btn btn-outline-secondary bg-light border" type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} style={{ borderLeft: "none" }}>
+                                        <i className={`fas ${showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'} text-muted`}></i>
+                                    </button>
+                                    <div className="invalid-feedback">
+                                        {fieldError("password_confirmation") || (form.password_confirmation && form.password !== form.password_confirmation ? "Passwords do not match." : "")}
+                                    </div>
                                 </div>
                             </div>
 
                             {/* Phone */}
-
                             <div className="col-md-6">
-                                <label className="form-label">
-                                    Phone Number
-                                </label>
-
-                                <input
-                                    type="tel"
-                                    name="phone"
-                                    className={`form-control ${fieldError("phone") ? "is-invalid" : ""}`}
-                                    value={form.phone}
-                                    onChange={handleChange}
-                                    placeholder="Enter phone number"
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("phone")}
+                                <label className="form-label">Phone Number</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-phone text-muted"></i></span>
+                                    <input type="tel" name="phone" className={`form-control ${fieldError("phone") ? "is-invalid" : ""}`} value={form.phone} onChange={handleChange} placeholder="Enter phone number" />
+                                    <div className="invalid-feedback">{fieldError("phone")}</div>
                                 </div>
                             </div>
 
                             {/* Address */}
-
                             <div className="col-md-6">
-                                <label className="form-label">
-                                    Address
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="address"
-                                    className="form-control"
-                                    value={form.address}
-                                    onChange={handleChange}
-                                    placeholder="Enter address"
-                                />
+                                <label className="form-label">Address</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-map-marker-alt text-muted"></i></span>
+                                    <input type="text" name="address" className="form-control" value={form.address} onChange={handleChange} placeholder="Enter address" />
+                                </div>
                             </div>
 
                         </div>
@@ -332,7 +272,7 @@ const EmployeeCreate = () => {
 
                     <div className="card-header bg-white py-3">
                         <h5 className="fw-bold mb-0">
-                            <i className="bi bi-person-badge me-2 text-success"></i>
+                            <i className="fas fa-id-badge me-2 text-success"></i>
                             Employee Information
                         </h5>
                     </div>
@@ -342,118 +282,64 @@ const EmployeeCreate = () => {
                         <div className="row g-3">
 
                             {/* Employee Code */}
-
                             <div className="col-md-4">
-                                <label className="form-label">
-                                    Employee Code <span className="text-danger">*</span>
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="employee_code"
-                                    className={`form-control ${fieldError("employee_code") ? "is-invalid" : ""}`}
-                                    value={form.employee_code}
-                                    onChange={handleChange}
-                                    placeholder="SGT001"
-                                    required
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("employee_code")}
+                                <label className="form-label">Employee Code <span className="text-danger">*</span></label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-hashtag text-muted"></i></span>
+                                    <input type="text" name="employee_code" className={`form-control ${fieldError("employee_code") ? "is-invalid" : ""}`} value={form.employee_code} onChange={handleChange} placeholder="SGT001" required />
+                                    <div className="invalid-feedback">{fieldError("employee_code")}</div>
                                 </div>
                             </div>
 
                             {/* Date of Birth */}
-
                             <div className="col-md-4">
-                                <label className="form-label">
-                                    Date of Birth
-                                </label>
-
-                                <input
-                                    type="date"
-                                    name="date_of_birth"
-                                    className={`form-control ${fieldError("date_of_birth") ? "is-invalid" : ""}`}
-                                    value={form.date_of_birth}
-                                    onChange={handleChange}
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("date_of_birth")}
+                                <label className="form-label">Date of Birth</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-calendar text-muted"></i></span>
+                                    <input type="date" name="date_of_birth" className={`form-control ${fieldError("date_of_birth") ? "is-invalid" : ""}`} value={form.date_of_birth} onChange={handleChange} />
+                                    <div className="invalid-feedback">{fieldError("date_of_birth")}</div>
                                 </div>
                             </div>
 
                             {/* Gender */}
-
                             <div className="col-md-4">
-                                <label className="form-label">
-                                    Gender
-                                </label>
-
-                                <select
-                                    name="gender"
-                                    className="form-select"
-                                    value={form.gender}
-                                    onChange={handleChange}
-                                >
-                                    <option value="">Select Gender</option>
-                                    <option value="Male">Male</option>
-                                    <option value="Female">Female</option>
-                                    <option value="Other">Other</option>
-                                </select>
+                                <label className="form-label">Gender</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-venus-mars text-muted"></i></span>
+                                    <select name="gender" className="form-select" value={form.gender} onChange={handleChange}>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
                             </div>
 
                             {/* Department */}
-
                             <div className="col-md-4">
-                                <label className="form-label">
-                                    Department
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="department"
-                                    className="form-control"
-                                    value={form.department}
-                                    onChange={handleChange}
-                                    placeholder="GIS / Development / HR"
-                                />
+                                <label className="form-label">Department</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-building text-muted"></i></span>
+                                    <input type="text" name="department" className="form-control" value={form.department} onChange={handleChange} placeholder="GIS / Development / HR" />
+                                </div>
                             </div>
 
                             {/* Designation */}
-
                             <div className="col-md-4">
-                                <label className="form-label">
-                                    Designation
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="designation"
-                                    className="form-control"
-                                    value={form.designation}
-                                    onChange={handleChange}
-                                    placeholder="Enter designation"
-                                />
+                                <label className="form-label">Designation</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-user-tie text-muted"></i></span>
+                                    <input type="text" name="designation" className="form-control" value={form.designation} onChange={handleChange} placeholder="Enter designation" />
+                                </div>
                             </div>
 
                             {/* Joining Date */}
-
                             <div className="col-md-4">
-                                <label className="form-label">
-                                    Joining Date
-                                </label>
-
-                                <input
-                                    type="date"
-                                    name="joining_date"
-                                    className={`form-control ${fieldError("joining_date") ? "is-invalid" : ""}`}
-                                    value={form.joining_date}
-                                    onChange={handleChange}
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("joining_date")}
+                                <label className="form-label">Joining Date</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-calendar-check text-muted"></i></span>
+                                    <input type="date" name="joining_date" className={`form-control ${fieldError("joining_date") ? "is-invalid" : ""}`} value={form.joining_date} onChange={handleChange} />
+                                    <div className="invalid-feedback">{fieldError("joining_date")}</div>
                                 </div>
                             </div>
 
@@ -463,14 +349,14 @@ const EmployeeCreate = () => {
                 </div>
 
                 {/* ==========================================
-                    NEW: STATUTORY & BANK DETAILS
+                    STATUTORY & BANK DETAILS
                 ========================================== */}
 
                 <div className="card border-0 shadow-sm mb-4">
 
                     <div className="card-header bg-white py-3">
                         <h5 className="fw-bold mb-0">
-                            <i className="bi bi-bank me-2 text-success"></i>
+                            <i className="fas fa-university me-2 text-success"></i>
                             Statutory &amp; Bank Details
                         </h5>
                     </div>
@@ -480,98 +366,44 @@ const EmployeeCreate = () => {
                         <div className="row g-3">
 
                             {/* UAN Number */}
-
                             <div className="col-md-6">
-                                <label className="form-label">
-                                    UAN Number
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="uan_number"
-                                    className={`form-control ${fieldError("uan_number") ? "is-invalid" : ""}`}
-                                    value={form.uan_number}
-                                    onChange={handleChange}
-                                    placeholder="Universal Account Number (PF)"
-                                    maxLength={30}
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("uan_number")}
+                                <label className="form-label">UAN Number</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-id-card text-muted"></i></span>
+                                    <input type="text" name="uan_number" className={`form-control ${fieldError("uan_number") ? "is-invalid" : ""}`} value={form.uan_number} onChange={handleChange} placeholder="Universal Account Number (PF)" maxLength={30} />
+                                    <div className="invalid-feedback">{fieldError("uan_number")}</div>
                                 </div>
-
-                                <small className="text-muted">
-                                    Leave blank if not applicable.
-                                </small>
+                                <small className="text-muted mt-1 d-block">Leave blank if not applicable.</small>
                             </div>
 
                             {/* ESI Number */}
-
                             <div className="col-md-6">
-                                <label className="form-label">
-                                    ESI Number
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="esi_number"
-                                    className={`form-control ${fieldError("esi_number") ? "is-invalid" : ""}`}
-                                    value={form.esi_number}
-                                    onChange={handleChange}
-                                    placeholder="Employee State Insurance number"
-                                    maxLength={30}
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("esi_number")}
+                                <label className="form-label">ESI Number</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-shield-alt text-muted"></i></span>
+                                    <input type="text" name="esi_number" className={`form-control ${fieldError("esi_number") ? "is-invalid" : ""}`} value={form.esi_number} onChange={handleChange} placeholder="Employee State Insurance number" maxLength={30} />
+                                    <div className="invalid-feedback">{fieldError("esi_number")}</div>
                                 </div>
-
-                                <small className="text-muted">
-                                    Leave blank if not applicable.
-                                </small>
+                                <small className="text-muted mt-1 d-block">Leave blank if not applicable.</small>
                             </div>
 
                             {/* Bank Name */}
-
                             <div className="col-md-6">
-                                <label className="form-label">
-                                    Bank Name
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="bank_name"
-                                    className={`form-control ${fieldError("bank_name") ? "is-invalid" : ""}`}
-                                    value={form.bank_name}
-                                    onChange={handleChange}
-                                    placeholder="e.g. HDFC Bank"
-                                    maxLength={120}
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("bank_name")}
+                                <label className="form-label">Bank Name</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-building-columns text-muted"></i></span>
+                                    <input type="text" name="bank_name" className={`form-control ${fieldError("bank_name") ? "is-invalid" : ""}`} value={form.bank_name} onChange={handleChange} placeholder="e.g. HDFC Bank" maxLength={120} />
+                                    <div className="invalid-feedback">{fieldError("bank_name")}</div>
                                 </div>
                             </div>
 
                             {/* Account Number */}
-
                             <div className="col-md-6">
-                                <label className="form-label">
-                                    Account Number
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="account_number"
-                                    className={`form-control ${fieldError("account_number") ? "is-invalid" : ""}`}
-                                    value={form.account_number}
-                                    onChange={handleChange}
-                                    placeholder="e.g. 50100123456789"
-                                    maxLength={40}
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("account_number")}
+                                <label className="form-label">Account Number</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-credit-card text-muted"></i></span>
+                                    <input type="text" name="account_number" className={`form-control ${fieldError("account_number") ? "is-invalid" : ""}`} value={form.account_number} onChange={handleChange} placeholder="e.g. 50100123456789" maxLength={40} />
+                                    <div className="invalid-feedback">{fieldError("account_number")}</div>
                                 </div>
                             </div>
 
@@ -588,7 +420,7 @@ const EmployeeCreate = () => {
 
                     <div className="card-header bg-white py-3">
                         <h5 className="fw-bold mb-0">
-                            <i className="bi bi-telephone me-2 text-success"></i>
+                            <i className="fas fa-phone-volume me-2 text-success"></i>
                             Emergency Contact Information
                         </h5>
                     </div>
@@ -598,101 +430,56 @@ const EmployeeCreate = () => {
                         <div className="row g-3">
 
                             {/* Emergency Contact Name */}
-
                             <div className="col-md-4">
-                                <label className="form-label">
-                                    Emergency Contact Name
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="emergency_contact_name"
-                                    className={`form-control ${fieldError("emergency_contact_name") ? "is-invalid" : ""}`}
-                                    value={form.emergency_contact_name}
-                                    onChange={handleChange}
-                                    placeholder="Contact person's name"
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("emergency_contact_name")}
+                                <label className="form-label">Emergency Contact Name</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-user-friends text-muted"></i></span>
+                                    <input type="text" name="emergency_contact_name" className={`form-control ${fieldError("emergency_contact_name") ? "is-invalid" : ""}`} value={form.emergency_contact_name} onChange={handleChange} placeholder="Contact person's name" />
+                                    <div className="invalid-feedback">{fieldError("emergency_contact_name")}</div>
                                 </div>
                             </div>
 
                             {/* Emergency Contact Number */}
-
                             <div className="col-md-4">
-                                <label className="form-label">
-                                    Emergency Contact Number
-                                </label>
-
-                                <input
-                                    type="tel"
-                                    name="emergency_contact"
-                                    className={`form-control ${fieldError("emergency_contact") ? "is-invalid" : ""}`}
-                                    value={form.emergency_contact}
-                                    onChange={handleChange}
-                                    placeholder="Emergency phone number"
-                                />
-
-                                <div className="invalid-feedback">
-                                    {fieldError("emergency_contact")}
+                                <label className="form-label">Emergency Contact Number</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-phone text-muted"></i></span>
+                                    <input type="tel" name="emergency_contact" className={`form-control ${fieldError("emergency_contact") ? "is-invalid" : ""}`} value={form.emergency_contact} onChange={handleChange} placeholder="Emergency phone number" />
+                                    <div className="invalid-feedback">{fieldError("emergency_contact")}</div>
                                 </div>
                             </div>
 
                             {/* Relationship */}
-
                             <div className="col-md-4">
-                                <label className="form-label">
-                                    Relationship
-                                </label>
-
-                                <select
-                                    name="emergency_contact_relationship"
-                                    className={`form-select ${fieldError("emergency_contact_relationship") ? "is-invalid" : ""}`}
-                                    value={form.emergency_contact_relationship}
-                                    onChange={handleChange}
-                                >
-                                    <option value="">
-                                        Select Relationship
-                                    </option>
-
-                                    <option value="Father">Father</option>
-                                    <option value="Mother">Mother</option>
-                                    <option value="Spouse">Spouse</option>
-                                    <option value="Husband">Husband</option>
-                                    <option value="Wife">Wife</option>
-                                    <option value="Brother">Brother</option>
-                                    <option value="Sister">Sister</option>
-                                    <option value="Son">Son</option>
-                                    <option value="Daughter">Daughter</option>
-                                    <option value="Guardian">Guardian</option>
-                                    <option value="Friend">Friend</option>
-                                    <option value="Other">Other</option>
-                                </select>
-
-                                <div className="invalid-feedback">
-                                    {fieldError("emergency_contact_relationship")}
+                                <label className="form-label">Relationship</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-users text-muted"></i></span>
+                                    <select name="emergency_contact_relationship" className={`form-select ${fieldError("emergency_contact_relationship") ? "is-invalid" : ""}`} value={form.emergency_contact_relationship} onChange={handleChange}>
+                                        <option value="">Select Relationship</option>
+                                        <option value="Father">Father</option>
+                                        <option value="Mother">Mother</option>
+                                        <option value="Spouse">Spouse</option>
+                                        <option value="Husband">Husband</option>
+                                        <option value="Wife">Wife</option>
+                                        <option value="Brother">Brother</option>
+                                        <option value="Sister">Sister</option>
+                                        <option value="Son">Son</option>
+                                        <option value="Daughter">Daughter</option>
+                                        <option value="Guardian">Guardian</option>
+                                        <option value="Friend">Friend</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <div className="invalid-feedback">{fieldError("emergency_contact_relationship")}</div>
                                 </div>
                             </div>
 
                             {/* Permanent Address */}
-
                             <div className="col-12">
-                                <label className="form-label">
-                                    Permanent Address
-                                </label>
-
-                                <textarea
-                                    name="permanent_address"
-                                    className={`form-control ${fieldError("permanent_address") ? "is-invalid" : ""}`}
-                                    rows="3"
-                                    value={form.permanent_address}
-                                    onChange={handleChange}
-                                    placeholder="Enter permanent address"
-                                ></textarea>
-
-                                <div className="invalid-feedback">
-                                    {fieldError("permanent_address")}
+                                <label className="form-label">Permanent Address</label>
+                                <div className="input-group">
+                                    <span className="input-group-text bg-light"><i className="fas fa-map-marked-alt text-muted"></i></span>
+                                    <textarea name="permanent_address" className={`form-control ${fieldError("permanent_address") ? "is-invalid" : ""}`} rows="3" value={form.permanent_address} onChange={handleChange} placeholder="Enter permanent address"></textarea>
+                                    <div className="invalid-feedback">{fieldError("permanent_address")}</div>
                                 </div>
                             </div>
 
@@ -723,10 +510,7 @@ const EmployeeCreate = () => {
                     <button
                         type="submit"
                         className="btn btn-success px-4"
-                        disabled={
-                            loading ||
-                            form.password !== form.password_confirmation
-                        }
+                        disabled={loading || form.password !== form.password_confirmation}
                     >
                         {loading ? (
                             <>
@@ -735,7 +519,7 @@ const EmployeeCreate = () => {
                             </>
                         ) : (
                             <>
-                                <i className="bi bi-person-plus me-2"></i>
+                                <i className="fas fa-user-plus me-2"></i>
                                 Create Employee
                             </>
                         )}
