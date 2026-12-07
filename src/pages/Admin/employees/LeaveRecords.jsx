@@ -200,8 +200,6 @@ const LeaveRecords = () => {
         setForm((prev) => {
             const newForm = { ...prev, [name]: value };
 
-            // If it's a single-day leave and we change the duration,
-            // we must sync the end duration to match the start duration.
             if (
                 name === "from_day_duration" && 
                 prev.from_date && 
@@ -211,8 +209,6 @@ const LeaveRecords = () => {
                 newForm.to_day_duration = value;
             }
 
-            // If we change dates and they become the same day,
-            // ensure the to_day_duration matches the from_day_duration
             if ((name === "from_date" || name === "to_date") && value) {
                 const fromDate = name === "from_date" ? value : prev.from_date;
                 const toDate = name === "to_date" ? value : prev.to_date;
@@ -251,7 +247,6 @@ const LeaveRecords = () => {
             to_date: leave.to_date
                 ? String(leave.to_date).substring(0, 10)
                 : "",
-            // Fallback to full_day if API returns null
             from_day_duration: leave.from_day_duration || "full_day",
             to_day_duration: leave.to_day_duration || "full_day",
             status: approve ? "approved" : leave.status,
@@ -367,7 +362,6 @@ const LeaveRecords = () => {
             return;
         }
 
-        // Ensure that if dates are the same, both durations match perfectly
         const finalToDuration = form.from_date === form.to_date 
             ? form.from_day_duration 
             : form.to_day_duration;
@@ -551,7 +545,7 @@ const LeaveRecords = () => {
     };
 
     const formatDuration = (duration) => {
-        if (!duration) return "Full Day"; // Fallback
+        if (!duration) return "Full Day";
 
         const labels = {
             full_day: "Full Day",
@@ -587,25 +581,25 @@ const LeaveRecords = () => {
         {
             title: "Total Applications",
             value: statistics.total,
-            icon: "bi-calendar-check",
+            icon: "fa-calendar-check",
             color: "primary",
         },
         {
             title: "Pending",
             value: statistics.pending,
-            icon: "bi-hourglass-split",
+            icon: "fa-hourglass-half",
             color: "warning",
         },
         {
             title: "Approved",
             value: statistics.approved,
-            icon: "bi-check-circle",
+            icon: "fa-check-circle",
             color: "success",
         },
         {
             title: "Rejected",
             value: statistics.rejected,
-            icon: "bi-x-circle",
+            icon: "fa-times-circle",
             color: "danger",
         },
     ];
@@ -647,7 +641,7 @@ const LeaveRecords = () => {
                         onClick={refreshData}
                         disabled={loading}
                     >
-                        <i className="bi bi-arrow-clockwise me-2"></i>
+                        <i className="fas fa-sync-alt me-2"></i>
                         Refresh
                     </button>
 
@@ -655,7 +649,7 @@ const LeaveRecords = () => {
                         className="btn btn-success"
                         onClick={openAddModal}
                     >
-                        <i className="bi bi-plus-lg me-2"></i>
+                        <i className="fas fa-plus me-2"></i>
                         Add Leave
                     </button>
 
@@ -673,7 +667,7 @@ const LeaveRecords = () => {
                             <div className="card-body d-flex align-items-center gap-3">
 
                                 <div className={`rounded-circle bg-${card.color}-subtle text-${card.color} p-3`}>
-                                    <i className={`bi ${card.icon} fs-4`}></i>
+                                    <i className={`fas ${card.icon} fs-4`}></i>
                                 </div>
 
                                 <div>
@@ -710,7 +704,7 @@ const LeaveRecords = () => {
                                 </h4>
                             </div>
 
-                            <i className="bi bi-calendar-check fs-2 text-success"></i>
+                            <i className="fas fa-calendar-check fs-2 text-success"></i>
                         </div>
                     </div>
                 </div>
@@ -728,7 +722,7 @@ const LeaveRecords = () => {
                                 </h4>
                             </div>
 
-                            <i className="bi bi-calendar-x fs-2 text-danger"></i>
+                            <i className="fas fa-calendar-times fs-2 text-danger"></i>
                         </div>
                     </div>
                 </div>
@@ -739,7 +733,7 @@ const LeaveRecords = () => {
 
             {success && (
                 <div className="alert alert-success alert-dismissible fade show">
-                    <i className="bi bi-check-circle me-2"></i>
+                    <i className="fas fa-check-circle me-2"></i>
                     {success}
 
                     <button
@@ -752,6 +746,7 @@ const LeaveRecords = () => {
 
             {error && !showModal && (
                 <div className="alert alert-danger alert-dismissible fade show">
+                    <i className="fas fa-exclamation-circle me-2"></i>
                     {error}
 
                     <button
@@ -854,7 +849,7 @@ const LeaveRecords = () => {
                                 className="btn btn-outline-secondary w-100"
                                 onClick={resetFilters}
                             >
-                                <i className="bi bi-arrow-counterclockwise me-2"></i>
+                                <i className="fas fa-undo me-2"></i>
                                 Reset Filters
                             </button>
                         </div>
@@ -908,7 +903,7 @@ const LeaveRecords = () => {
                             ) : leaves.length === 0 ? (
                                 <tr>
                                     <td colSpan="11" className="text-center py-5">
-                                        <i className="bi bi-calendar-x fs-1 text-muted"></i>
+                                        <i className="fas fa-calendar-times fs-1 text-muted mb-2"></i>
 
                                         <h6 className="mt-2">
                                             No Leave Applications Found
@@ -996,7 +991,7 @@ const LeaveRecords = () => {
                                                             disabled={processingId === leave.id}
                                                             onClick={() => openEditModal(leave, true)}
                                                         >
-                                                            <i className="bi bi-check-lg"></i>
+                                                            <i className="fas fa-check"></i>
                                                         </button>
 
                                                         <button
@@ -1005,7 +1000,7 @@ const LeaveRecords = () => {
                                                             disabled={processingId === leave.id}
                                                             onClick={() => rejectLeave(leave)}
                                                         >
-                                                            <i className="bi bi-x-lg"></i>
+                                                            <i className="fas fa-times"></i>
                                                         </button>
                                                     </>
                                                 )}
@@ -1016,7 +1011,7 @@ const LeaveRecords = () => {
                                                     disabled={processingId === leave.id}
                                                     onClick={() => openEditModal(leave)}
                                                 >
-                                                    <i className="bi bi-pencil"></i>
+                                                    <i className="fas fa-edit"></i>
                                                 </button>
 
                                                 <button
@@ -1028,7 +1023,7 @@ const LeaveRecords = () => {
                                                     {processingId === leave.id ? (
                                                         <span className="spinner-border spinner-border-sm"></span>
                                                     ) : (
-                                                        <i className="bi bi-trash"></i>
+                                                        <i className="fas fa-trash"></i>
                                                     )}
                                                 </button>
 
@@ -1355,7 +1350,7 @@ const LeaveRecords = () => {
                                             </>
                                         ) : (
                                             <>
-                                                <i className="bi bi-check-circle me-2"></i>
+                                                <i className="fas fa-check-circle me-2"></i>
                                                 {editingLeave
                                                     ? "Update Leave"
                                                     : "Save Leave"}

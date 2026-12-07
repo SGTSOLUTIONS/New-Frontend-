@@ -24,7 +24,7 @@ const SalaryDetails = () => {
         pf: "",
         esi: "",
         professional_tax: "",
-        lop: "", // <-- ADDED LOP
+        lop: "",
         other_deductions: "",
         effective_from: new Date().toLocaleDateString("en-CA"),
         effective_to: "",
@@ -149,7 +149,7 @@ const SalaryDetails = () => {
         ? Number(currentSalary.pf || 0) +
           Number(currentSalary.esi || 0) +
           Number(currentSalary.professional_tax || 0) +
-          Number(currentSalary.lop || 0) + // <-- ADDED LOP
+          Number(currentSalary.lop || 0) +
           Number(currentSalary.other_deductions || 0)
         : 0;
 
@@ -195,7 +195,7 @@ const SalaryDetails = () => {
                         pf: salaryForm.pf,
                         esi: salaryForm.esi,
                         professional_tax: salaryForm.professional_tax,
-                        lop: salaryForm.lop, // <-- ADDED LOP
+                        lop: salaryForm.lop,
                         other_deductions: salaryForm.other_deductions,
                         effective_from: salaryForm.effective_from,
                         effective_to: salaryForm.effective_to || null,
@@ -241,7 +241,7 @@ const SalaryDetails = () => {
             pf: salary.pf ?? "0",
             esi: salary.esi ?? "0",
             professional_tax: salary.professional_tax ?? "0",
-            lop: salary.lop ?? "0", // <-- ADDED LOP
+            lop: salary.lop ?? "0",
             other_deductions: salary.other_deductions ?? "0",
             effective_from: String(salary.effective_from || "").slice(0, 10),
             effective_to: salary.effective_to
@@ -339,6 +339,7 @@ const SalaryDetails = () => {
 
             {error && (
                 <div className="alert alert-danger alert-dismissible">
+                    <i className="fas fa-exclamation-circle me-2"></i>
                     {error}
                     <button
                         type="button"
@@ -628,7 +629,7 @@ const SalaryDetails = () => {
                                             ["pf", "Provident Fund (PF)"],
                                             ["esi", "ESI"],
                                             ["professional_tax", "Professional Tax"],
-                                            ["lop", "Loss of Pay (LOP)"], // <-- ADDED LOP INPUT
+                                            ["lop", "Loss of Pay (LOP)"],
                                             ["other_deductions", "Other Deductions"],
                                         ].map(([name, label]) => (
                                             <div className="col-md-3" key={name}>
@@ -667,6 +668,7 @@ const SalaryDetails = () => {
                                         onClick={closeSalaryForm}
                                         disabled={savingSalary}
                                     >
+                                        <i className="fas fa-times me-2"></i>
                                         Cancel
                                     </button>
 
@@ -890,6 +892,7 @@ const SalaryDetails = () => {
                                         onClick={() => setShowEndSalaryForm(false)}
                                         disabled={savingEndSalary}
                                     >
+                                        <i className="fas fa-times me-2"></i>
                                         Cancel
                                     </button>
 
@@ -898,7 +901,17 @@ const SalaryDetails = () => {
                                         className="btn btn-warning"
                                         disabled={savingEndSalary || !endSalaryDate}
                                     >
-                                        {savingEndSalary ? "Saving..." : "Confirm End Salary"}
+                                        {savingEndSalary ? (
+                                            <>
+                                                <span className="spinner-border spinner-border-sm me-2"></span>
+                                                Saving...
+                                            </>
+                                        ) : (
+                                            <>
+                                                <i className="fas fa-calendar-times me-2"></i>
+                                                Confirm End Salary
+                                            </>
+                                        )}
                                     </button>
                                 </div>
                             </form>
@@ -941,12 +954,11 @@ const SalaryDetails = () => {
                                         </tr>
                                     ) : (
                                         salaries.map((salary, index) => {
-                                            // ADDED LOP TO HISTORY CALCULATION
                                             const deductions =
                                                 Number(salary.pf || 0) +
                                                 Number(salary.esi || 0) +
                                                 Number(salary.professional_tax || 0) +
-                                                Number(salary.lop || 0) + 
+                                                Number(salary.lop || 0) +
                                                 Number(salary.other_deductions || 0);
 
                                             return (

@@ -10,14 +10,14 @@
 }
 
 /* ============================================
-   ADMIN SIDEBAR
+   ADMIN SIDEBAR (REFINED & ELEGANT)
    ============================================ */
 .admin-sidebar {
   width: 260px;
   min-height: 100vh;
-  background: #2c3e50;
-  color: #fff;
-  transition: all 0.3s ease;
+  background: #1e293b; /* Deep slate instead of pure navy */
+  color: #94a3b8;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: fixed;
   top: 0;
   left: 0;
@@ -26,10 +26,12 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .admin-sidebar.collapsed {
-  width: 70px;
+  width: 80px;
 }
 
 .admin-sidebar.closed {
@@ -38,79 +40,90 @@
 
 /* Sidebar Scrollbar */
 .admin-sidebar::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 
 .admin-sidebar::-webkit-scrollbar-track {
-  background: #34495e;
+  background: transparent;
 }
 
 .admin-sidebar::-webkit-scrollbar-thumb {
-  background: #4a6a8b;
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
 }
 
 .admin-sidebar::-webkit-scrollbar-thumb:hover {
-  background: #5a7a9b;
+  background: rgba(255, 255, 255, 0.2);
 }
 
 /* Sidebar Header */
 .sidebar-header {
-  padding: 20px 15px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  height: 70px;
+  padding: 0 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
-  justify-content: center;
 }
 
 .brand-wrapper {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .brand-icon {
-  font-size: 24px;
-  color: #3498db;
+  font-size: 1.4rem;
+  color: #38bdf8; /* Vibrant accent blue */
+  background: rgba(56, 189, 248, 0.1);
+  padding: 8px;
+  border-radius: 10px;
 }
 
 .brand-text {
-  font-size: 20px;
+  font-size: 1.1rem;
   font-weight: 700;
-  color: #ecf0f1;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  color: #f8fafc;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .brand-icon-small {
-  font-size: 24px;
-  color: #3498db;
+  font-size: 1.4rem;
+  color: #38bdf8;
 }
 
 /* Sidebar User Info */
 .sidebar-user-info {
-  padding: 20px 15px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
+.sidebar-user-info img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #38bdf8;
+}
+
 .user-details h6 {
-  color: #ecf0f1;
+  color: #f8fafc;
   margin: 0;
-  font-size: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .user-details small {
-  color: #bdc3c7;
-  font-size: 12px;
+  color: #94a3b8; /* FIXED: Lightened this color so it is visible */
+  font-size: 0.75rem;
 }
 
 /* Sidebar Navigation */
 .sidebar-nav {
   flex: 1;
-  padding: 15px 0;
+  padding: 16px 12px;
 }
 
 .sidebar-nav .nav {
@@ -118,44 +131,54 @@
 }
 
 .sidebar-nav .nav-item {
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .sidebar-nav .nav-link {
-  color: #bdc3c7;
-  padding: 12px 20px;
+  color: #94a3b8;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  transition: all 0.3s ease;
-  border-radius: 0;
+  gap: 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
   position: relative;
 }
 
+/* FIXED: Removes the awkward default blue outline when clicking */
+.sidebar-nav .nav-link:focus,
+.sidebar-nav .nav-link:focus-visible,
+.sidebar-nav .nav-link:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 .sidebar-nav .nav-link:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .sidebar-nav .nav-link.active {
-  color: #fff;
-  background: rgba(52, 152, 219, 0.2);
-  border-right: 3px solid #3498db;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  box-shadow: inset 3px 0 0 #38bdf8;
 }
 
 .sidebar-nav .nav-link i {
-  font-size: 18px;
+  font-size: 1.1rem;
   min-width: 20px;
   text-align: center;
 }
 
 .sidebar-nav .nav-link .menu-title {
-  font-size: 14px;
   flex: 1;
 }
 
 .sidebar-nav .nav-link .menu-arrow {
   margin-left: auto;
+  font-size: 0.7rem;
   transition: transform 0.3s ease;
 }
 
@@ -165,27 +188,46 @@
 
 /* Sub Menu */
 .sub-menu {
-  background: rgba(0, 0, 0, 0.2);
-  padding: 5px 0;
+  background: transparent;
+  padding: 4px 0;
+  list-style: none;
 }
 
 .sub-menu .nav-link {
-  padding: 10px 20px 10px 52px !important;
-  font-size: 13px;
+  padding: 10px 16px 10px 50px !important;
+  font-size: 0.85rem;
+  border-radius: 8px;
 }
 
 .sub-menu .nav-link.active {
-  background: rgba(52, 152, 219, 0.2);
+  color: #38bdf8;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 600;
 }
 
-/* Collapsed Sidebar */
-.admin-sidebar.collapsed .sidebar-nav .nav-link {
-  padding: 12px 15px;
+/* Collapsed Sidebar Overrides */
+.admin-sidebar.collapsed .sidebar-header,
+.admin-sidebar.collapsed .sidebar-user-info {
   justify-content: center;
+  padding: 20px 0;
+}
+
+.admin-sidebar.collapsed .sidebar-nav .nav-link {
+  justify-content: center;
+  padding: 12px;
+}
+
+.admin-sidebar.collapsed .sidebar-nav .nav-link i {
+  font-size: 1.3rem;
 }
 
 .admin-sidebar.collapsed .sidebar-nav .nav-link .menu-title,
 .admin-sidebar.collapsed .sidebar-nav .nav-link .menu-arrow {
+  display: none;
+}
+
+.admin-sidebar.collapsed .brand-wrapper .brand-text {
   display: none;
 }
 
@@ -201,34 +243,26 @@
   display: block !important;
 }
 
-.admin-sidebar.collapsed .sidebar-nav .nav-link i {
-  font-size: 20px;
-}
-
-.admin-sidebar.collapsed .sidebar-header {
-  padding: 15px;
-}
-
-.admin-sidebar.collapsed .brand-wrapper .brand-text {
-  display: none;
-}
-
 /* Sidebar Footer */
 .sidebar-footer {
-  padding: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
   text-align: center;
 }
 
 .sidebar-footer-content {
-  color: #bdc3c7;
-  font-size: 12px;
+  color: #64748b;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .sidebar-footer-icon {
   display: none;
-  color: #bdc3c7;
-  font-size: 16px;
+  color: #64748b;
+  font-size: 1rem;
 }
 
 /* ============================================
@@ -240,11 +274,11 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  transition: margin-left 0.3s ease;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .admin-main.sidebar-closed {
-  margin-left: 70px;
+  margin-left: 80px; /* Matches new collapsed width */
 }
 
 /* ============================================

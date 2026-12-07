@@ -296,6 +296,7 @@ const Holidays = () => {
 
             {error && (
                 <div className="alert alert-danger alert-dismissible fade show">
+                    <i className="fas fa-exclamation-circle me-2"></i>
                     {error}
 
                     <button
@@ -310,6 +311,7 @@ const Holidays = () => {
 
             {success && (
                 <div className="alert alert-success alert-dismissible fade show">
+                    <i className="fas fa-check-circle me-2"></i>
                     {success}
 
                     <button
@@ -419,11 +421,22 @@ const Holidays = () => {
                                     className="btn btn-success"
                                     disabled={saving}
                                 >
-                                    {saving
-                                        ? "Saving..."
-                                        : editingId
-                                        ? "Update Holiday"
-                                        : "Add Holiday"}
+                                    {saving ? (
+                                        <>
+                                            <span className="spinner-border spinner-border-sm me-2"></span>
+                                            Saving...
+                                        </>
+                                    ) : editingId ? (
+                                        <>
+                                            <i className="fas fa-check-circle me-2"></i>
+                                            Update Holiday
+                                        </>
+                                    ) : (
+                                        <>
+                                            <i className="fas fa-plus me-2"></i>
+                                            Add Holiday
+                                        </>
+                                    )}
                                 </button>
 
                                 {editingId && (
@@ -433,6 +446,7 @@ const Holidays = () => {
                                         onClick={resetForm}
                                         disabled={saving}
                                     >
+                                        <i className="fas fa-times me-2"></i>
                                         Cancel
                                     </button>
                                 )}
@@ -550,16 +564,18 @@ const Holidays = () => {
                                                         <button
                                                             type="button"
                                                             className="btn btn-sm btn-outline-primary"
+                                                            title="Edit"
                                                             onClick={() =>
                                                                 handleEdit(holiday)
                                                             }
                                                         >
-                                                            Edit
+                                                            <i className="fas fa-edit"></i>
                                                         </button>
 
                                                         <button
                                                             type="button"
                                                             className="btn btn-sm btn-outline-danger"
+                                                            title="Delete"
                                                             onClick={() =>
                                                                 handleDelete(
                                                                     holiday.id
@@ -569,9 +585,11 @@ const Holidays = () => {
                                                                 deletingId === holiday.id
                                                             }
                                                         >
-                                                            {deletingId === holiday.id
-                                                                ? "Deleting..."
-                                                                : "Delete"}
+                                                            {deletingId === holiday.id ? (
+                                                                <span className="spinner-border spinner-border-sm"></span>
+                                                            ) : (
+                                                                <i className="fas fa-trash"></i>
+                                                            )}
                                                         </button>
 
                                                     </div>

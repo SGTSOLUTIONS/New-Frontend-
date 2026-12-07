@@ -377,6 +377,7 @@ const Payslips = () => {
             {/* ALERTS */}
             {error && (
                 <div className="alert alert-danger alert-dismissible">
+                    <i className="fas fa-exclamation-circle me-2"></i>
                     {error}
                     <button
                         type="button"
@@ -388,6 +389,7 @@ const Payslips = () => {
 
             {success && (
                 <div className="alert alert-success alert-dismissible">
+                    <i className="fas fa-check-circle me-2"></i>
                     {success}
                     <button
                         type="button"
@@ -662,7 +664,7 @@ const Payslips = () => {
                                         </>
                                     ) : (
                                         <>
-                                            <i className="bi bi-file-earmark-pdf me-2"></i>
+                                            <i className="fas fa-file-pdf me-2"></i>
                                             Generate Payslip
                                         </>
                                     )}
@@ -764,6 +766,7 @@ const Payslips = () => {
                                                 <button
                                                     type="button"
                                                     className="btn btn-sm btn-outline-primary"
+                                                    title="Download Payslip"
                                                     onClick={() => handleDownload(
                                                         payslip.id, 
                                                         employeeName(payslip), 
@@ -771,15 +774,16 @@ const Payslips = () => {
                                                         payslip.year
                                                     )}
                                                 >
-                                                    Download
+                                                    <i className="fas fa-download"></i>
                                                 </button>
 
                                                 <button
                                                     type="button"
                                                     className="btn btn-sm btn-outline-danger"
+                                                    title="Delete Payslip"
                                                     onClick={() => handleDelete(payslip.id)}
                                                 >
-                                                    Delete
+                                                    <i className="fas fa-trash"></i>
                                                 </button>
                                             </div>
                                         </td>

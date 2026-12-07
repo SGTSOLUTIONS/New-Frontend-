@@ -256,6 +256,7 @@ const Documents = () => {
             {/* Error Message */}
             {error && (
                 <div className="alert alert-danger alert-dismissible fade show">
+                    <i className="fas fa-exclamation-circle me-2"></i>
                     {error}
 
                     <button
@@ -269,6 +270,7 @@ const Documents = () => {
             {/* Success Message */}
             {success && (
                 <div className="alert alert-success alert-dismissible fade show">
+                    <i className="fas fa-check-circle me-2"></i>
                     {success}
 
                     <button
@@ -396,7 +398,10 @@ const Documents = () => {
                                             Uploading...
                                         </>
                                     ) : (
-                                        "Upload Document"
+                                        <>
+                                            <i className="fas fa-upload me-2"></i>
+                                            Upload Document
+                                        </>
                                     )}
                                 </button>
                             </div>
@@ -491,23 +496,29 @@ const Documents = () => {
                                                 <button
                                                     type="button"
                                                     className="btn btn-sm btn-outline-primary"
+                                                    title="Download"
                                                     onClick={() => handleDownload(document)}
                                                     disabled={downloadingId === document.id}
                                                 >
-                                                    {downloadingId === document.id
-                                                        ? "Downloading..."
-                                                        : "Download"}
+                                                    {downloadingId === document.id ? (
+                                                        <span className="spinner-border spinner-border-sm"></span>
+                                                    ) : (
+                                                        <i className="fas fa-download"></i>
+                                                    )}
                                                 </button>
 
                                                 <button
                                                     type="button"
                                                     className="btn btn-sm btn-outline-danger"
+                                                    title="Delete"
                                                     onClick={() => handleDelete(document.id)}
                                                     disabled={deletingId === document.id}
                                                 >
-                                                    {deletingId === document.id
-                                                        ? "Deleting..."
-                                                        : "Delete"}
+                                                    {deletingId === document.id ? (
+                                                        <span className="spinner-border spinner-border-sm"></span>
+                                                    ) : (
+                                                        <i className="fas fa-trash"></i>
+                                                    )}
                                                 </button>
 
                                             </div>

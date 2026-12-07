@@ -125,7 +125,6 @@ const AdminSidebar = ({ isOpen, isCollapsed }) => {
               }
               data-bs-toggle={!isCollapsed ? 'collapse' : undefined}
               data-bs-target={`#menu-${index}`}
-              aria-expanded="false"
               aria-controls={`menu-${index}`}
               title={isCollapsed ? item.title : undefined}
             >
@@ -213,7 +212,8 @@ const AdminSidebar = ({ isOpen, isCollapsed }) => {
         {!isCollapsed && (
           <div className="user-details">
             <h6 className="mb-0">Admin User</h6>
-            <small className="text-muted">Administrator</small>
+            {/* Removed text-muted class here so it uses your custom CSS color */}
+            <small>Administrator</small>
           </div>
         )}
       </div>

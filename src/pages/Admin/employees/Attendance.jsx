@@ -448,37 +448,37 @@ const Attendance = () => {
         {
             label: "Total Records",
             value: statistics.total,
-            icon: "bi-calendar-check",
+            icon: "fa-calendar-check",
             color: "primary",
         },
         {
             label: "Present",
             value: statistics.present,
-            icon: "bi-person-check",
+            icon: "fa-user-check",
             color: "success",
         },
         {
             label: "Absent",
             value: statistics.absent,
-            icon: "bi-person-x",
+            icon: "fa-user-xmark",
             color: "danger",
         },
         {
             label: "Half Day",
             value: statistics.half_day,
-            icon: "bi-clock-history",
+            icon: "fa-clock",
             color: "warning",
         },
         {
             label: "Leave",
             value: statistics.leave,
-            icon: "bi-calendar-minus",
+            icon: "fa-calendar-minus",
             color: "info",
         },
         {
             label: "Holiday",
             value: statistics.holiday,
-            icon: "bi-calendar-event",
+            icon: "fa-calendar-day",
             color: "secondary",
         },
     ];
@@ -520,7 +520,7 @@ const Attendance = () => {
                         className="btn btn-success"
                         onClick={openCreateModal}
                     >
-                        <i className="bi bi-plus-circle me-2"></i>
+                        <i className="fas fa-plus-circle me-2"></i>
                         Mark Attendance
                     </button>
 
@@ -530,7 +530,7 @@ const Attendance = () => {
                         onClick={refreshAll}
                         disabled={loading}
                     >
-                        <i className="bi bi-arrow-clockwise me-2"></i>
+                        <i className="fas fa-sync-alt me-2"></i>
                         Refresh
                     </button>
 
@@ -541,7 +541,7 @@ const Attendance = () => {
 
             {success && (
                 <div className="alert alert-success alert-dismissible fade show">
-                    <i className="bi bi-check-circle me-2"></i>
+                    <i className="fas fa-check-circle me-2"></i>
                     {success}
 
                     <button
@@ -556,6 +556,7 @@ const Attendance = () => {
 
             {error && (
                 <div className="alert alert-danger alert-dismissible fade show">
+                    <i className="fas fa-exclamation-circle me-2"></i>
                     {error}
 
                     <button
@@ -579,7 +580,7 @@ const Attendance = () => {
                             <div className="card-body">
 
                                 <div className={`text-${card.color} mb-2`}>
-                                    <i className={`bi ${card.icon} fs-3`}></i>
+                                    <i className={`fas ${card.icon} fs-3`}></i>
                                 </div>
 
                                 <h4 className="fw-bold mb-1">
@@ -671,7 +672,7 @@ const Attendance = () => {
                                 className="btn btn-outline-secondary w-100"
                                 onClick={resetFilters}
                             >
-                                <i className="bi bi-arrow-counterclockwise me-1"></i>
+                                <i className="fas fa-undo me-1"></i>
                                 Reset
                             </button>
                         </div>
@@ -730,7 +731,7 @@ const Attendance = () => {
                                 <tr>
                                     <td colSpan="9" className="text-center py-5">
 
-                                        <i className="bi bi-calendar-x fs-1 text-muted"></i>
+                                        <i className="fas fa-calendar-times fs-1 text-muted mb-3"></i>
 
                                         <h6 className="mt-2">
                                             No Attendance Records
@@ -744,7 +745,7 @@ const Attendance = () => {
                                             className="btn btn-success btn-sm"
                                             onClick={openCreateModal}
                                         >
-                                            <i className="bi bi-plus-circle me-2"></i>
+                                            <i className="fas fa-plus-circle me-2"></i>
                                             Mark Attendance
                                         </button>
 
@@ -802,7 +803,7 @@ const Attendance = () => {
                                                     title="Edit Attendance"
                                                     onClick={() => openEditModal(record)}
                                                 >
-                                                    <i className="bi bi-pencil"></i>
+                                                    <i className="fas fa-edit"></i>
                                                 </button>
 
                                                 <button
@@ -811,7 +812,7 @@ const Attendance = () => {
                                                     title="Delete Attendance"
                                                     onClick={() => deleteAttendance(record)}
                                                 >
-                                                    <i className="bi bi-trash"></i>
+                                                    <i className="fas fa-trash"></i>
                                                 </button>
 
                                             </div>
@@ -1087,7 +1088,7 @@ const Attendance = () => {
                                     </div>
 
                                     <div className="alert alert-info mt-3 mb-0">
-                                        <i className="bi bi-info-circle me-2"></i>
+                                        <i className="fas fa-info-circle me-2"></i>
 
                                         One attendance record is allowed per employee per day.
                                         Saving an existing employee/date combination updates that record.
@@ -1118,7 +1119,7 @@ const Attendance = () => {
                                             </>
                                         ) : (
                                             <>
-                                                <i className="bi bi-check-circle me-2"></i>
+                                                <i className="fas fa-check-circle me-2"></i>
                                                 {editingId
                                                     ? "Update Attendance"
                                                     : "Save Attendance"}
