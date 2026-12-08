@@ -6,6 +6,7 @@ import MainLayout from './layouts/MainLayout';
 import AdminLayout from './layouts/AdminLayout';
 import EmployeeLayout from './layouts/EmployeeLayout';
 import AuthLayout from './layouts/AuthLayout';
+import BossLayout from './layouts/BossLayout';
 import Preloader from './components/Preloader';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -39,6 +40,7 @@ const LiDAR3DMapping = lazy(() => import('./pages/our-core-services/LiDAR3DMappi
 
 const Login = lazy(() => import('./pages/auth/Login'));
 
+// ADMIN
 const AdminDashboard = lazy(() => import('./pages/Admin/Dashboard'));
 const Project = lazy(() => import('./pages/Admin/project'));
 const AdminProfile = lazy(() => import('./pages/Admin/AdminProfile')); 
@@ -57,6 +59,7 @@ const AdminDocuments = lazy(() => import('./pages/Admin/employees/Documents'));
 const AdminPayslips = lazy(() => import('./pages/Admin/employees/Payslips'));
 const SalaryDetails = lazy(() => import('./pages/Admin/employees/SalaryDetails'));
 
+// EMPLOYEE
 const EmployeeDashboard = lazy(() => import('./pages/employee/Dashboard'));
 const EmployeeProfile = lazy(() => import('./pages/employee/Profile'));
 const EmployeeAttendance = lazy(() => import('./pages/employee/Attendance'));
@@ -65,11 +68,16 @@ const EmployeeHolidays = lazy(() => import('./pages/employee/Holidays'));
 const EmployeeSalary = lazy(() => import('./pages/employee/Salary'));
 const EmployeePayslips = lazy(() => import('./pages/employee/Payslips'));
 const EmployeeDocuments = lazy(() => import('./pages/employee/Documents'));
+const EmployeeAnnouncements = lazy(() => import('./pages/employee/Announcements')); // <-- ADDED NEW ANNOUNCEMENTS PAGE
+
+// BOSS
+const BossDashboard = lazy(() => import('./pages/Boss/Dashboard')); 
 
 // ==========================================
 // ROLE HOME
 // ==========================================
 const getRoleHome = (role) => {
+    if (role === 'boss') return '/boss/dashboard'; 
     if (['leader', 'admin'].includes(role)) return '/dashboard';
     if (role === 'employee') return '/employee/dashboard';
     return '/login';
@@ -97,7 +105,6 @@ function LoginCheck() {
 function App() {
     const [loading, setLoading] = useState(true);
     
-    // Get the user to check their saved theme preferences
     const { user } = useSelector((state) => state.auth);
 
     // Apply saved theme on load
@@ -156,7 +163,6 @@ function App() {
                                 <Route index element={<AdminDashboard />} />
                                 <Route path="project" element={<Project />} />
                                 
-                                {/* ADMIN PROFILE, SETTINGS & ACTIVITY LOG */}
                                 <Route path="profile" element={<AdminProfile />} />
                                 <Route path="settings" element={<AdminSettings />} />
                                 <Route path="activity" element={<AdminActivityLog />} />
@@ -187,6 +193,14 @@ function App() {
                                 <Route path="salary" element={<EmployeeSalary />} />
                                 <Route path="payslips" element={<EmployeePayslips />} />
                                 <Route path="documents" element={<EmployeeDocuments />} />
+                                <Route path="announcements" element={<EmployeeAnnouncements />} /> {/* <-- ADDED ROUTE */}
+                            </Route>
+                        </Route>
+
+                        {/* BOSS */}
+                        <Route element={<AuthCheck allowedRoles={['boss']} />}>
+                            <Route path="/boss" element={<BossLayout />}>
+                                <Route path="dashboard" element={<BossDashboard />} />
                             </Route>
                         </Route>
 

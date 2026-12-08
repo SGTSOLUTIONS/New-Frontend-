@@ -21,6 +21,11 @@ const EmployeeSidebar = ({
       end: true,
     },
     {
+      title: "Announcements", // <-- ADDED ANNOUNCEMENTS HERE
+      icon: "fa-bullhorn",
+      path: "/employee/announcements",
+    },
+    {
       title: "My Profile",
       icon: "fa-user",
       path: "/employee/profile",

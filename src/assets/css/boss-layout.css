@@ -1,0 +1,90 @@
+/* src/assets/css/boss-layout.css */
+
+/* Main Wrapper */
+.boss-dashboard-wrapper {
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+/* Typography & Colors */
+.text-slate-900 { color: #0f172a !important; }
+.text-slate-500 { color: #64748b !important; }
+.fw-extrabold { font-weight: 800 !important; }
+
+/* Elegant Cards */
+.boss-card {
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+  background-color: #ffffff;
+}
+
+/* Icon Wrappers */
+.boss-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.icon-bg-green { background-color: #ecfdf5; color: #10b981; }
+.icon-bg-blue { background-color: #eff6ff; color: #3b82f6; }
+.icon-bg-red { background-color: #fef2f2; color: #ef4444; }
+
+/* Buttons */
+.btn-boss-dark {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+  transition: all 0.2s ease;
+}
+.btn-boss-dark:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+/* Announcement List */
+.announcement-scroll-area {
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.announcement-card {
+  background-color: #f8fafc;
+  border-radius: 12px;
+  padding: 16px;
+  border-left: 4px solid transparent;
+}
+.border-accent-blue { border-left-color: #3b82f6 !important; }
+.border-accent-yellow { border-left-color: #f59e0b !important; }
+
+/* Custom Modal Overlay */
+.boss-modal-overlay {
+  background-color: rgba(15, 23, 42, 0.6);
+  z-index: 1055;
+}
+
+/* Overlapping Avatars */
+.avatar-group {
+  display: flex;
+  align-items: center;
+}
+.avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 0.8rem;
+  border: 2px solid white;
+  margin-left: -10px;
+}
+.avatar-circle:first-child { margin-left: 0; }
+.avatar-circle:last-child { z-index: 1; }
