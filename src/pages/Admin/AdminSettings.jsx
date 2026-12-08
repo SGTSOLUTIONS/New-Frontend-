@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
+import api from "../../api/axios";
 
 const AdminSettings = () => {
     const user = useSelector((state) => state.auth.user);
@@ -11,7 +12,17 @@ const AdminSettings = () => {
     });
 
     const [message, setMessage] = useState("");
+    const [error, setError] = useState("");
     const [saving, setSaving] = useState(false);
+    const [loading, setLoading] = useState(true);
+
+    // 1. Load existing settings when the page opens
+    useEffect(() => {
+        if (user?.preferences) {
+            setSettings(user.preferences);
+        }
+        setLoading(false);
+    }, [user]);
 
     const handleToggle = (e) => {
         setSettings({ ...settings, [e.target.name]: e.target.checked });
@@ -21,22 +32,44 @@ const AdminSettings = () => {
         setSettings({ ...settings, [e.target.name]: e.target.value });
     };
 
-    const handleSaveSettings = (e) => {
+    // 2. Save settings to the database AND apply the theme instantly
+    const handleSaveSettings = async (e) => {
         e.preventDefault();
         setSaving(true);
-        
-        // Simulate API call
-        setTimeout(() => {
-            setSaving(false);
+        setMessage("");
+        setError("");
+
+        try {
+            await api.put("/admin/settings", settings);
             setMessage("Settings saved successfully!");
+            
+            // APPLY THE THEME INSTANTLY
+            if (settings.theme === "dark") {
+                document.documentElement.setAttribute("data-bs-theme", "dark");
+            } else {
+                document.documentElement.setAttribute("data-bs-theme", "light");
+            }
+
             setTimeout(() => setMessage(""), 3000);
-        }, 800);
+        } catch (err) {
+            setError(err.response?.data?.message || "Failed to save settings.");
+        } finally {
+            setSaving(false);
+        }
     };
+
+    if (loading) {
+        return (
+            <div className="container-fluid py-5 text-center">
+                <div className="spinner-border text-success"></div>
+                <p className="text-muted mt-3">Loading settings...</p>
+            </div>
+        );
+    }
 
     return (
         <div className="container-fluid py-4">
             <div className="d-flex align-items-center mb-4">
-                {/* FontAwesome Settings Icon */}
                 <div className="bg-success text-white rounded-circle d-flex justify-content-center align-items-center me-3" style={{ width: '60px', height: '60px' }}>
                     <i className="fas fa-cogs" style={{ fontSize: '24px' }}></i>
                 </div>
@@ -47,6 +80,7 @@ const AdminSettings = () => {
             </div>
 
             {message && <div className="alert alert-success shadow-sm">{message}</div>}
+            {error && <div className="alert alert-danger shadow-sm">{error}</div>}
 
             <div className="row g-4">
                 {/* LEFT COLUMN: General Settings */}

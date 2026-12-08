@@ -15,7 +15,7 @@
 .admin-sidebar {
   width: 260px;
   min-height: 100vh;
-  background: #1e293b; /* Deep slate instead of pure navy */
+  background: #1e293b;
   color: #94a3b8;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: fixed;
@@ -73,7 +73,7 @@
 
 .brand-icon {
   font-size: 1.4rem;
-  color: #38bdf8; /* Vibrant accent blue */
+  color: #38bdf8;
   background: rgba(56, 189, 248, 0.1);
   padding: 8px;
   border-radius: 10px;
@@ -116,7 +116,7 @@
 }
 
 .user-details small {
-  color: #94a3b8; /* FIXED: Lightened this color so it is visible */
+  color: #94a3b8;
   font-size: 0.75rem;
 }
 
@@ -147,7 +147,6 @@
   position: relative;
 }
 
-/* FIXED: Removes the awkward default blue outline when clicking */
 .sidebar-nav .nav-link:focus,
 .sidebar-nav .nav-link:focus-visible,
 .sidebar-nav .nav-link:active {
@@ -278,7 +277,7 @@
 }
 
 .admin-main.sidebar-closed {
-  margin-left: 80px; /* Matches new collapsed width */
+  margin-left: 80px;
 }
 
 /* ============================================
@@ -450,4 +449,101 @@
   .user-profile-btn .text-start {
     display: none !important;
   }
+}
+
+/* ============================================
+   DARK MODE OVERRIDES
+   ============================================ */
+
+[data-bs-theme="dark"] .admin-layout {
+  background-color: #0f172a;
+}
+
+[data-bs-theme="dark"] .admin-content-wrapper {
+  background-color: #0f172a !important;
+}
+
+[data-bs-theme="dark"] .admin-content,
+[data-bs-theme="dark"] .card {
+  background-color: #1e293b !important;
+  color: #e2e8f0;
+  border-color: #334155 !important;
+}
+
+[data-bs-theme="dark"] .card-header {
+  background-color: #1e293b !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+[data-bs-theme="dark"] .admin-header {
+  background-color: #1e293b !important;
+  border-bottom: 1px solid #334155;
+}
+
+[data-bs-theme="dark"] .admin-header .text-dark,
+[data-bs-theme="dark"] .admin-header .nav-link {
+  color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .search-wrapper .form-control {
+  background-color: #0f172a !important;
+  color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .bg-light {
+  background-color: #334155 !important;
+}
+
+[data-bs-theme="dark"] .text-muted {
+  color: #94a3b8 !important;
+}
+
+[data-bs-theme="dark"] .border {
+  border-color: #334155 !important;
+}
+
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select,
+[data-bs-theme="dark"] .input-group-text {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] .form-select:focus {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .dropdown-menu {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+[data-bs-theme="dark"] .dropdown-item {
+  color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .dropdown-item:hover {
+  background-color: #334155 !important;
+}
+
+[data-bs-theme="dark"] .admin-footer {
+  background-color: #1e293b !important;
+  border-top: 1px solid #334155;
+}
+
+[data-bs-theme="dark"] .table {
+  color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .table-hover tbody tr:hover {
+  color: #e2e8f0;
+  background-color: #334155;
+}
+
+[data-bs-theme="dark"] .table-light {
+  background-color: #0f172a;
+  color: #e2e8f0;
 }

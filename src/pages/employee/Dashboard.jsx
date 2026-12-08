@@ -105,6 +105,12 @@ const EmployeeDashboard = () => {
         });
     };
 
+    // Helper to format leave numbers nicely (e.g., "6" or "6.5")
+    const formatLeaveNumber = (num) => {
+        if (num === null || num === undefined) return "0";
+        return Number(num).toFixed(1).replace(/\.0$/, ""); // Removes trailing .0
+    };
+
     const summaryCards = [
         {
             title: "Present Days",
@@ -122,7 +128,7 @@ const EmployeeDashboard = () => {
         },
         {
             title: "Leave Balance",
-            value: dashboard.leave.remaining,
+            value: formatLeaveNumber(dashboard.leave.remaining),
             subtitle: "Available leave days",
             icon: "fa-calendar-minus",
             color: "warning",
@@ -305,19 +311,19 @@ const EmployeeDashboard = () => {
 
                         <div className="leave-overview">
                             <div className="leave-balance">
-                                <h2>{dashboard.leave.remaining == null ? "—" : dashboard.leave.remaining}</h2>
-                                <span>{dashboard.leave.remaining == null ? "Leave balance not configured" : "Available Leave Days"}</span>
+                                <h2>{formatLeaveNumber(dashboard.leave.remaining)}</h2>
+                                <span>Available Leave Days</span>
                             </div>
 
                             <div className="leave-information">
                                 <div>
                                     <span>Total Leave</span>
-                                    <strong>{dashboard.leave.total ?? 0}</strong>
+                                    <strong>{formatLeaveNumber(dashboard.leave.total)}</strong>
                                 </div>
 
                                 <div>
                                     <span>Used Leave</span>
-                                    <strong>{dashboard.leave.used ?? 0}</strong>
+                                    <strong>{formatLeaveNumber(dashboard.leave.used)}</strong>
                                 </div>
 
                                 <div>
@@ -461,5 +467,3 @@ const EmployeeDashboard = () => {
 };
 
 export default EmployeeDashboard;
-
-

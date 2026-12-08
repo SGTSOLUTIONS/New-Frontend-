@@ -43,7 +43,7 @@ const AdminDashboard = lazy(() => import('./pages/Admin/Dashboard'));
 const Project = lazy(() => import('./pages/Admin/project'));
 const AdminProfile = lazy(() => import('./pages/Admin/AdminProfile')); 
 const AdminSettings = lazy(() => import('./pages/Admin/AdminSettings')); 
-const AdminActivityLog = lazy(() => import('./pages/Admin/AdminActivityLog')); // <-- ADDED
+const AdminActivityLog = lazy(() => import('./pages/Admin/AdminActivityLog'));
 
 const EmployeeList = lazy(() => import('./pages/Admin/employees/EmployeeList'));
 const EmployeeCreate = lazy(() => import('./pages/Admin/employees/EmployeeCreate'));
@@ -96,6 +96,18 @@ function LoginCheck() {
 // ==========================================
 function App() {
     const [loading, setLoading] = useState(true);
+    
+    // Get the user to check their saved theme preferences
+    const { user } = useSelector((state) => state.auth);
+
+    // Apply saved theme on load
+    useEffect(() => {
+        if (user?.preferences?.theme === "dark") {
+            document.documentElement.setAttribute("data-bs-theme", "dark");
+        } else {
+            document.documentElement.setAttribute("data-bs-theme", "light");
+        }
+    }, [user]);
 
     useEffect(() => {
         const timer = setTimeout(() => setLoading(false), 2500);
@@ -147,7 +159,7 @@ function App() {
                                 {/* ADMIN PROFILE, SETTINGS & ACTIVITY LOG */}
                                 <Route path="profile" element={<AdminProfile />} />
                                 <Route path="settings" element={<AdminSettings />} />
-                                <Route path="activity" element={<AdminActivityLog />} /> {/* <-- ADDED */}
+                                <Route path="activity" element={<AdminActivityLog />} />
 
                                 <Route path="employees" element={<EmployeeList />} />
                                 <Route path="employees/create" element={<EmployeeCreate />} />

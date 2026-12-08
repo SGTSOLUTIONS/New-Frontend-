@@ -356,7 +356,7 @@
     cursor: pointer;
 }
 
-.employee-notification-button {
+.employee-notification-btn {
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -365,24 +365,30 @@
     position: relative;
 }
 
-.employee-notification-button:hover {
+.employee-notification-btn:hover,
+.employee-notification-btn.active {
     background: #f1f5f3;
 }
 
-.employee-notification-dot {
+/* NEW NOTIFICATION BADGE */
+.notification-badge {
     position: absolute;
-    width: 7px;
-    height: 7px;
-    background: #ef4444;
+    top: 2px;
+    right: 2px;
+    background-color: #ef4444;
+    color: white;
     border-radius: 50%;
-    top: 8px;
-    right: 9px;
-    border: 1px solid #ffffff;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 5px;
+    min-width: 18px;
+    text-align: center;
+    border: 2px solid #ffffff;
 }
 
 /* Header Profile */
 
-.employee-profile-button {
+.employee-profile-btn {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -390,7 +396,7 @@
     border-radius: 8px;
 }
 
-.employee-profile-button:hover {
+.employee-profile-btn:hover {
     background: #f8fafc;
 }
 
@@ -417,7 +423,7 @@
     color: #94a3b8;
 }
 
-.employee-profile-button > i {
+.employee-profile-btn > i {
     font-size: 11px;
     color: #94a3b8;
 }
@@ -486,12 +492,93 @@
     word-break: break-word;
 }
 
-.employee-notification-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: #1e293b;
-    padding: 5px 8px 10px;
+/* =====================================================
+   NOTIFICATION LIST STYLES (NEW)
+===================================================== */
+
+.notification-menu {
+    width: 320px;
+    min-width: 320px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.employee-dropdown-header {
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     border-bottom: 1px solid var(--employee-border);
+}
+
+.employee-dropdown-header h6 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.employee-dropdown-header small {
+    font-size: 11px;
+    color: var(--employee-muted);
+}
+
+.notification-recent {
+    font-size: 10px;
+    background: #f0fdf4;
+    color: var(--employee-accent);
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.employee-notification-list {
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.notification-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s;
+}
+
+.notification-item:hover {
+    background-color: #f8f9fa;
+}
+
+.notification-item.unread {
+    background-color: #f0f8ff;
+}
+
+.notification-icon {
+    font-size: 18px;
+    margin-top: 2px;
+}
+
+.notification-content {
+    flex-grow: 1;
+}
+
+.notification-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.notification-message {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.notification-time {
+    font-size: 11px;
+    color: #999;
 }
 
 .employee-notification-empty {
@@ -602,8 +689,6 @@
     }
 }
 
-/* Tablets and Mobile */
-
 @media (max-width: 768px) {
 
     .employee-header {
@@ -616,7 +701,7 @@
     }
 
     .employee-header-user-info,
-    .employee-profile-button > i {
+    .employee-profile-btn > i {
         display: none;
     }
 
@@ -635,8 +720,6 @@
         padding: 15px;
     }
 }
-
-/* Small Mobile */
 
 @media (max-width: 480px) {
 
@@ -667,6 +750,11 @@
         right: -5px;
     }
 
+    .notification-menu {
+        width: min(320px, calc(100vw - 24px));
+        min-width: 0;
+    }
+
     .employee-content-wrapper {
         padding: 12px;
     }
@@ -685,7 +773,6 @@
 
 /* =====================================================
    SGT SOLUTIONS SIDEBAR - BRAND & UI ENHANCEMENTS
-   Appended overrides preserve existing layout behaviour.
 ===================================================== */
 
 .employee-sidebar-header {
@@ -693,7 +780,6 @@
     padding-right: 18px;
 }
 
-/* Actual SGT logo */
 .employee-brand-icon {
     width: 42px;
     height: 42px;
@@ -713,7 +799,6 @@
     object-fit: contain;
 }
 
-/* Employee profile card */
 .employee-sidebar-user {
     margin: 16px 13px 20px;
     padding: 12px 10px;
@@ -745,7 +830,6 @@
     line-height: 1.4;
 }
 
-/* Navigation */
 .employee-sidebar-nav {
     padding: 2px 12px 20px;
 }
@@ -802,7 +886,6 @@
     background: #bbf7d0;
 }
 
-/* Sidebar footer */
 .employee-sidebar-footer {
     padding: 16px 12px;
     background: rgba(0, 0, 0, 0.07);
@@ -824,7 +907,6 @@
     font-size: 13px;
 }
 
-/* Collapsed sidebar refinements */
 .employee-sidebar.collapsed .employee-sidebar-header {
     padding: 0;
 }
@@ -852,7 +934,6 @@
     left: -1px;
 }
 
-/* Mobile drawer retains its existing full-width behaviour */
 @media (max-width: 992px) {
     .employee-sidebar.collapsed .employee-brand-icon {
         margin: 0;
@@ -868,8 +949,6 @@
 
 /* =====================================================
    EMPLOYEE HEADER - SGT SOLUTIONS REDESIGN
-   Added overrides for the updated EmployeeHeader.jsx.
-   Existing sidebar, footer and responsive rules retained.
 ===================================================== */
 
 .employee-header {
@@ -906,7 +985,6 @@
     gap: 14px;
 }
 
-/* Sidebar toggle */
 .employee-sidebar-toggle {
     width: 40px;
     height: 40px;
@@ -928,7 +1006,6 @@
     color: #15803d;
 }
 
-/* Header branding */
 .employee-header-title {
     display: flex;
     flex-direction: column;
@@ -949,12 +1026,10 @@
     letter-spacing: 1.1px;
 }
 
-/* Dropdown wrapper */
 .employee-header-dropdown {
     position: relative;
 }
 
-/* Notification button */
 .employee-notification-btn {
     width: 40px;
     height: 40px;
@@ -978,18 +1053,22 @@
     color: #15803d;
 }
 
-.notification-dot {
+/* NEW BADGE */
+.notification-badge {
     position: absolute;
-    width: 8px;
-    height: 8px;
-    background: #ef4444;
-    border: 2px solid #ffffff;
+    top: 2px;
+    right: 2px;
+    background-color: #ef4444;
+    color: white;
     border-radius: 50%;
-    top: 7px;
-    right: 7px;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 5px;
+    min-width: 18px;
+    text-align: center;
+    border: 2px solid #ffffff;
 }
 
-/* Profile button */
 .employee-profile-btn {
     display: flex;
     align-items: center;
@@ -1050,7 +1129,6 @@
     transform: rotate(180deg);
 }
 
-/* Dropdown menus */
 .employee-dropdown-menu {
     position: absolute;
     top: calc(100% + 12px);
@@ -1077,7 +1155,6 @@
     }
 }
 
-/* Profile dropdown information */
 .employee-dropdown-user {
     display: flex;
     align-items: center;
@@ -1125,7 +1202,6 @@
     margin: 5px 0;
 }
 
-/* Dropdown links and buttons */
 .employee-dropdown-item {
     width: 100%;
     min-height: 40px;
@@ -1172,74 +1248,99 @@
     background: #fef2f2;
 }
 
-/* Notification dropdown */
+/* Notification list specific styles */
 .notification-menu {
-    width: 290px;
-    min-width: 290px;
+    width: 320px;
+    min-width: 320px;
     padding: 0;
     overflow: hidden;
 }
 
 .employee-dropdown-header {
+    padding: 12px 15px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 15px;
-    border-bottom: 1px solid #eef0f2;
+    align-items: center;
+    border-bottom: 1px solid var(--employee-border);
 }
 
 .employee-dropdown-header h6 {
     margin: 0;
-    color: #1e293b;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
 }
 
 .employee-dropdown-header small {
-    color: #94a3b8;
-    font-size: 10px;
+    font-size: 11px;
+    color: var(--employee-muted);
 }
 
 .notification-recent {
-    color: #15803d;
-    background: #f0fdf4;
-    padding: 5px 9px;
-    border-radius: 20px;
     font-size: 10px;
+    background: #f0fdf4;
+    color: var(--employee-accent);
+    padding: 3px 8px;
+    border-radius: 10px;
     font-weight: 600;
+}
+
+.employee-notification-list {
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.notification-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s;
+}
+
+.notification-item:hover {
+    background-color: #f8f9fa;
+}
+
+.notification-item.unread {
+    background-color: #f0f8ff;
+}
+
+.notification-icon {
+    font-size: 18px;
+    margin-top: 2px;
+}
+
+.notification-content {
+    flex-grow: 1;
+}
+
+.notification-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.notification-message {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.notification-time {
+    font-size: 11px;
+    color: #999;
 }
 
 .employee-notification-empty {
+    padding: 20px 10px;
     text-align: center;
-    padding: 28px 15px;
-}
-
-.notification-empty-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 12px;
-    background: #f0fdf4;
-    color: #16a34a;
-    border-radius: 50%;
-    font-size: 19px;
-}
-
-.employee-notification-empty p {
-    margin: 0 0 4px;
-    color: #334155;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.employee-notification-empty small {
     color: #94a3b8;
-    font-size: 11px;
+    font-size: 12px;
 }
 
-/* Responsive header */
 @media (max-width: 768px) {
     .employee-header {
         padding: 0 15px;
@@ -1295,7 +1396,7 @@
     }
 
     .notification-menu {
-        width: min(290px, calc(100vw - 24px));
+        width: min(320px, calc(100vw - 24px));
         min-width: 0;
     }
 }
@@ -1304,7 +1405,6 @@
 
 /* =====================================================
    SGT SOLUTIONS - EMPLOYEE FOOTER REDESIGN
-   Overrides legacy footer rules and styles EmployeeFooter.jsx
 ===================================================== */
 
 .employee-footer {
@@ -1352,8 +1452,6 @@
     letter-spacing: 0.5px;
 }
 
-
-
 .employee-footer-navigation {
     display: flex;
     align-items: center;
@@ -1383,7 +1481,6 @@
     color: #15803d;
 }
 
-/* Tablet and mobile */
 @media (max-width: 768px) {
     .employee-footer {
         padding: 18px 15px;
