@@ -68,10 +68,14 @@ const EmployeeHolidays = lazy(() => import('./pages/employee/Holidays'));
 const EmployeeSalary = lazy(() => import('./pages/employee/Salary'));
 const EmployeePayslips = lazy(() => import('./pages/employee/Payslips'));
 const EmployeeDocuments = lazy(() => import('./pages/employee/Documents'));
-const EmployeeAnnouncements = lazy(() => import('./pages/employee/Announcements')); // <-- ADDED NEW ANNOUNCEMENTS PAGE
+const EmployeeAnnouncements = lazy(() => import('./pages/employee/Announcements'));
 
 // BOSS
 const BossDashboard = lazy(() => import('./pages/Boss/Dashboard')); 
+const BossTeamDirectory = lazy(() => import('./pages/Boss/TeamDirectory'));
+const BossEmployeeProfile = lazy(() => import('./pages/Boss/EmployeeProfileView'));
+const BossProjects = lazy(() => import('./pages/Boss/Projects'));          // <-- ADDED
+const BossFinance = lazy(() => import('./pages/Boss/Finance'));          // <-- ADDED
 
 // ==========================================
 // ROLE HOME
@@ -107,7 +111,6 @@ function App() {
     
     const { user } = useSelector((state) => state.auth);
 
-    // Apply saved theme on load
     useEffect(() => {
         if (user?.preferences?.theme === "dark") {
             document.documentElement.setAttribute("data-bs-theme", "dark");
@@ -193,7 +196,7 @@ function App() {
                                 <Route path="salary" element={<EmployeeSalary />} />
                                 <Route path="payslips" element={<EmployeePayslips />} />
                                 <Route path="documents" element={<EmployeeDocuments />} />
-                                <Route path="announcements" element={<EmployeeAnnouncements />} /> {/* <-- ADDED ROUTE */}
+                                <Route path="announcements" element={<EmployeeAnnouncements />} />
                             </Route>
                         </Route>
 
@@ -201,6 +204,10 @@ function App() {
                         <Route element={<AuthCheck allowedRoles={['boss']} />}>
                             <Route path="/boss" element={<BossLayout />}>
                                 <Route path="dashboard" element={<BossDashboard />} />
+                                <Route path="team" element={<BossTeamDirectory />} />
+                                <Route path="employee/:id" element={<BossEmployeeProfile />} />
+                                <Route path="projects" element={<BossProjects />} />       {/* <-- ADDED */}
+                                <Route path="finance" element={<BossFinance />} />         {/* <-- ADDED */}
                             </Route>
                         </Route>
 
