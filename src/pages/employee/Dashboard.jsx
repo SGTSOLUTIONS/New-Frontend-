@@ -60,9 +60,7 @@ const EmployeeDashboard = () => {
             // 2. Fetch announcements
             try {
                 const annRes = await api.get("/employee/announcements");
-                console.log("Employee Announcements API Response:", annRes.data);
 
-                // Bulletproof data extraction
                 let extractedData = [];
                 if (Array.isArray(annRes.data)) {
                     extractedData = annRes.data;
@@ -87,9 +85,7 @@ const EmployeeDashboard = () => {
     };
 
     const handleDismissBanner = (id) => {
-        // Save the specific announcement ID to localStorage
         localStorage.setItem("dismissed_announcement_id", id);
-        // Update state to hide the banner immediately
         setDismissedId(String(id));
     };
 
@@ -104,8 +100,6 @@ const EmployeeDashboard = () => {
     const formatLeaveNumber = (num) => (num === null || num === undefined ? "0" : Number(num).toFixed(1).replace(/\.0$/, ""));
 
     const latestAnnouncement = announcements.length > 0 ? announcements[0] : null;
-    
-    // Check if the latest announcement ID matches the one we dismissed
     const isBannerDismissed = latestAnnouncement && String(latestAnnouncement.id) === String(dismissedId);
 
     const summaryCards = [
@@ -137,18 +131,17 @@ const EmployeeDashboard = () => {
                 </div>
             </div>
 
-            {/* ANNOUNCEMENTS BANNER WITH CLEAR BUTTON */}
+            {/* ANNOUNCEMENTS BANNER */}
             {latestAnnouncement && !isBannerDismissed ? (
                 <div className="alert alert-primary shadow-sm border-0 d-flex align-items-center justify-content-between mb-4" role="alert">
                     <div className="d-flex align-items-center">
                         <i className="fas fa-bullhorn fs-4 me-3"></i>
                         <div>
-                            <h6 className="fw-bold mb-1">{latestAnnouncement.title || latestAnnouncement.heading || "Announcement"}</h6>
-                            <p className="mb-0 small">{latestAnnouncement.message || latestAnnouncement.content || latestAnnouncement.description || ""}</p>
+                            <h6 className="fw-bold mb-1">{latestAnnouncement.title || "Announcement"}</h6>
+                            <p className="mb-0 small">{latestAnnouncement.message || ""}</p>
                         </div>
                     </div>
                     
-                    {/* Clear Button */}
                     <button 
                         type="button" 
                         className="btn-close shadow-none ms-3" 
@@ -242,6 +235,15 @@ const EmployeeDashboard = () => {
                                 <div><span>Used Leave</span><strong>{formatLeaveNumber(dashboard.leave.used)}</strong></div>
                                 <div><span>Pending Requests</span><strong>{dashboard.leave.pending ?? 0}</strong></div>
                             </div>
+                            
+                            {/* NEW POLICY NOTE ADDED HERE */}
+                            <div className="alert alert-info d-flex align-items-center mt-3 mb-0 py-2" style={{ fontSize: '0.85rem' }}>
+                                <i className="fas fa-info-circle me-2"></i>
+                                <span>
+                                    <strong>Policy:</strong> 12 Paid Leaves per year (1 per month). Unused leaves do not carry over.
+                                </span>
+                            </div>
+
                             <Link to="/employee/leave" className="btn btn-success btn-sm mt-3"><i className="fas fa-plus me-2"></i>Apply for Leave</Link>
                         </div>
                     </div>
