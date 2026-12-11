@@ -622,14 +622,14 @@ const Project = () => {
             ============================================================ */}
             <div className="modal fade" id="exampleModalToggle" aria-hidden="true" tabIndex="-1">
                 <div className="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
-                    <div className="modal-content">
+                    <div className="modal-content" style={{ maxHeight: '90vh' }}>
                         <div className="modal-header">
                             <h5 className="modal-title">Add New Project</h5>
                             <button type="button" className="btn-close" data-bs-dismiss="modal" onClick={resetForm}></button>
                         </div>
 
-                        <form onSubmit={handleSubmit} encType="multipart/form-data">
-                            <div className="modal-body">
+                        <form onSubmit={handleSubmit} encType="multipart/form-data" style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+                            <div className="modal-body" style={{ overflowY: 'auto' }}>
                                 {errors?.message && (
                                     <div className="alert alert-danger">{errors.message}</div>
                                 )}
@@ -852,7 +852,7 @@ const Project = () => {
                                 ></button>
                             </div>
 
-                            <form onSubmit={handleUpdate} encType="multipart/form-data" style={{ overflow: 'hidden' }}>
+                            <form onSubmit={handleUpdate} encType="multipart/form-data" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                                 <div className="modal-body" style={{ overflowY: 'auto', maxHeight: 'calc(90vh - 130px)' }}>
                                     {editErrors?.message && (
                                         <div className="alert alert-danger">{editErrors.message}</div>
@@ -1313,7 +1313,9 @@ const Project = () => {
                                         setShowDetailModal(false);
                                         setSelectedProject(null);
                                     }}
-                                >Close</button>
+                                >
+                                    Close
+                                </button>
                             </div>
                         </div>
                     </div>

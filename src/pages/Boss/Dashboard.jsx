@@ -131,55 +131,45 @@ const Dashboard = () => {
       {/* TOP STAT CARDS */}
       <div className="row g-4 mb-4">
         
-        {/* ACTIVE PROJECTS */}
+        {/* ACTIVE PROJECTS (NO LINK) */}
         <div className="col-md-4">
-          <Link to="/boss/projects" style={{ textDecoration: 'none' }}>
-            <div className="card boss-card h-100 hover-lift">
-              <div className="card-body p-4">
-                <div className="d-flex justify-content-between align-items-start mb-4">
-                  <div className="boss-icon-wrapper icon-bg-green">
-                    <i className="fas fa-folder"></i>
-                  </div>
-                  <button className="btn btn-link text-muted p-0 text-decoration-none">
-                    <i className="fas fa-arrow-right"></i>
-                  </button>
-                </div>
-                <h6 className="text-slate-500 fw-semibold mb-1">Active Projects</h6>
-                <h2 className="fw-extrabold mb-3 text-slate-900">{stats.activeProjects}</h2>
-                <div className="d-flex align-items-center gap-2">
-                  <span className="badge bg-light text-secondary px-2 py-1">0%</span>
-                  <small className="text-slate-500 fw-medium">Click to view</small>
+          <div className="card boss-card h-100">
+            <div className="card-body p-4">
+              <div className="d-flex justify-content-between align-items-start mb-4">
+                <div className="boss-icon-wrapper icon-bg-green">
+                  <i className="fas fa-folder"></i>
                 </div>
               </div>
-            </div>
-          </Link>
-        </div>
-
-        {/* TOTAL TASKS */}
-        <div className="col-md-4">
-          <Link to="/boss/projects" style={{ textDecoration: 'none' }}>
-            <div className="card boss-card h-100 hover-lift">
-              <div className="card-body p-4">
-                <div className="d-flex justify-content-between align-items-start mb-4">
-                  <div className="boss-icon-wrapper icon-bg-blue">
-                    <i className="fas fa-tasks"></i>
-                  </div>
-                  <button className="btn btn-link text-muted p-0 text-decoration-none">
-                    <i className="fas fa-arrow-right"></i>
-                  </button>
-                </div>
-                <h6 className="text-slate-500 fw-semibold mb-1">Total Tasks</h6>
-                <h2 className="fw-extrabold mb-3 text-slate-900">{stats.totalTasks}</h2>
-                <div className="d-flex align-items-center gap-2">
-                  <span className="badge bg-light text-secondary px-2 py-1">0%</span>
-                  <small className="text-slate-500 fw-medium">Click to view</small>
-                </div>
+              <h6 className="text-slate-500 fw-semibold mb-1">Active Projects</h6>
+              <h2 className="fw-extrabold mb-3 text-slate-900">{stats.activeProjects}</h2>
+              <div className="d-flex align-items-center gap-2">
+                <span className="badge bg-light text-secondary px-2 py-1">0%</span>
+                <small className="text-slate-500 fw-medium">Dynamic of change</small>
               </div>
             </div>
-          </Link>
+          </div>
         </div>
 
-        {/* TEAM MEMBERS */}
+        {/* TOTAL TASKS (NO LINK) */}
+        <div className="col-md-4">
+          <div className="card boss-card h-100">
+            <div className="card-body p-4">
+              <div className="d-flex justify-content-between align-items-start mb-4">
+                <div className="boss-icon-wrapper icon-bg-blue">
+                  <i className="fas fa-tasks"></i>
+                </div>
+              </div>
+              <h6 className="text-slate-500 fw-semibold mb-1">Total Tasks</h6>
+              <h2 className="fw-extrabold mb-3 text-slate-900">{stats.totalTasks}</h2>
+              <div className="d-flex align-items-center gap-2">
+                <span className="badge bg-light text-secondary px-2 py-1">0%</span>
+                <small className="text-slate-500 fw-medium">Dynamic of change</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* TEAM MEMBERS (LINKED) */}
         <div className="col-md-4">
           <Link to="/boss/team" style={{ textDecoration: 'none' }}>
             <div className="card boss-card h-100 hover-lift">
@@ -208,7 +198,7 @@ const Dashboard = () => {
       {/* BOTTOM SECTION */}
       <div className="row g-4">
 
-        {/* FINANCIAL OVERVIEW */}
+        {/* FINANCIAL OVERVIEW (LINKED) */}
         <div className="col-md-4">
           <Link to="/boss/finance" style={{ textDecoration: 'none' }}>
             <div className="card boss-card h-100 hover-lift">
@@ -216,29 +206,40 @@ const Dashboard = () => {
                 <h5 className="fw-extrabold mb-4 text-slate-900">Financial Overview</h5>
                 <div className="row mb-5">
                   <div className="col-6">
-                    <h3 className="fw-extrabold mb-1 text-slate-900">₹{stats.revenue?.toLocaleString('en-IN') || 0}</h3>
+                    <h3 className="fw-extrabold mb-1 text-slate-900">
+                      ₹{Number(stats.revenue || 0).toLocaleString('en-IN')}
+                    </h3>
                     <small className="text-slate-500 fw-medium">Total Revenue</small>
                   </div>
                   <div className="col-6 text-end">
                     <h3 className={`fw-extrabold mb-1 ${stats.profit >= 0 ? 'text-success' : 'text-danger'}`}>
-                      ₹{stats.profit?.toLocaleString('en-IN') || 0}
+                      {stats.profit < 0 ? '-' : ''}₹{Number(Math.abs(stats.profit || 0)).toLocaleString('en-IN')}
                     </h3>
                     <small className="text-slate-500 fw-medium">Net Profit</small>
                   </div>
                 </div>
                 <div className="mb-2 d-flex justify-content-between align-items-center">
                   <small className="fw-bold text-slate-500">Revenue vs Expenses</small>
-                  <span className="badge bg-light text-secondary rounded-pill">Updated</span>
+                  <span className="badge bg-light text-secondary rounded-pill">
+                    {stats.profit >= 0 ? 'Profit' : 'Loss'}
+                  </span>
                 </div>
                 <div className="progress" style={{ height: '8px', backgroundColor: '#f1f5f9', borderRadius: '10px' }}>
-                  <div className="progress-bar bg-primary" role="progressbar" style={{ width: '15%', borderRadius: '10px' }}></div>
+                  <div 
+                    className={`progress-bar ${stats.profit >= 0 ? 'bg-success' : 'bg-danger'}`} 
+                    role="progressbar" 
+                    style={{ 
+                      width: `${stats.revenue > 0 ? Math.min((Math.abs(stats.expenses) / stats.revenue) * 100, 100) : 0}%`, 
+                      borderRadius: '10px' 
+                    }}
+                  ></div>
                 </div>
               </div>
             </div>
           </Link>
         </div>
 
-        {/* PROJECT STATUS CHART */}
+        {/* PROJECT STATUS CHART (LINKED) */}
         <div className="col-md-4">
           <Link to="/boss/projects" style={{ textDecoration: 'none' }}>
             <div className="card boss-card h-100 hover-lift">
@@ -285,7 +286,7 @@ const Dashboard = () => {
           </Link>
         </div>
 
-        {/* ANNOUNCEMENTS */}
+        {/* ANNOUNCEMENTS (NO LINK) */}
         <div className="col-md-4">
           <div className="card boss-card h-100">
             <div className="card-body p-4 d-flex flex-column">
