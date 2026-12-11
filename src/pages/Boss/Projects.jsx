@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import api from "../../api/axios";
 
 const BossProjects = () => {
     const [projects, setProjects] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
 
     useEffect(() => {
         const fetchProjects = async () => {
@@ -13,20 +11,21 @@ const BossProjects = () => {
                 setLoading(true);
                 const response = await api.get("/projects");
                 
-                // Bulletproof data extraction
+                // Note: Your controller returns { success: true, projects: [...] }
                 let extractedData = [];
-                if (Array.isArray(response.data)) {
-                    extractedData = response.data;
-                } else if (Array.isArray(response.data?.data)) {
-                    extractedData = response.data.data;
-                } else if (Array.isArray(response.data?.data?.data)) {
-                    extractedData = response.data.data.data; // Paginated format
+                const resData = response.data;
+
+                if (Array.isArray(resData)) {
+                    extractedData = resData;
+                } else if (Array.isArray(resData?.data)) {
+                    extractedData = resData.data;
+                } else if (Array.isArray(resData?.projects)) {
+                    extractedData = resData.projects; // <--- THIS MATCHES YOUR CONTROLLER
                 }
 
                 setProjects(extractedData);
             } catch (err) {
                 console.error("Failed to load projects", err);
-                setError(err.response?.data?.message || "Unable to load project portfolio.");
             } finally {
                 setLoading(false);
             }
@@ -34,19 +33,10 @@ const BossProjects = () => {
         fetchProjects();
     }, []);
 
-    if (loading) {
-        return (
-            <div className="p-5 text-center" style={{ minHeight: "80vh" }}>
-                <div className="spinner-border text-primary"></div>
-                <p className="mt-3 text-muted fw-medium">Loading project portfolio...</p>
-            </div>
-        );
-    }
+    if (loading) return <div className="p-5 text-center"><div className="spinner-border text-primary"></div></div>;
 
     return (
         <div className="container-fluid py-4" style={{ backgroundColor: "#f8fafc", minHeight: "100vh" }}>
-            
-            {/* Header */}
             <div className="d-flex justify-content-between align-items-end mb-5">
                 <div>
                     <h2 className="fw-bolder mb-1 text-slate-900" style={{ letterSpacing: "-0.5px" }}>
@@ -59,88 +49,80 @@ const BossProjects = () => {
                 </div>
             </div>
 
-            {error && <div className="alert alert-danger">{error}</div>}
-
             {projects.length === 0 ? (
                 <div className="text-center text-muted mt-5">
                     <i className="fas fa-folder-open fs-1 mb-3 opacity-25"></i>
                     <h5 className="fw-bold">No projects found.</h5>
-                    <p>Projects added by the Admin will appear here.</p>
                 </div>
             ) : (
                 <div className="row g-4">
-                    {projects.map((project, index) => (
-                        <div className="col-md-6 col-lg-4" key={project.id}>
-                            <div 
-                                className="card border-0 h-100 hover-lift"
-                                style={{ 
-                                    borderRadius: "20px",
-                                    boxShadow: "0 4px 20px rgba(0,0,0,0.03)",
-                                    animation: `slideUp 0.4s ease forwards`,
-                                    animationDelay: `${index * 0.05}s`,
-                                    opacity: 0,
-                                    transform: "translateY(20px)"
-                                }}
-                            >
-                                <div className="card-body p-4">
-                                    
-                                    {/* Top Row */}
-                                    <div className="d-flex justify-content-between align-items-start mb-3">
-                                        <div className="boss-icon-wrapper icon-bg-blue">
-                                            <i className="fas fa-folder-open"></i>
-                                        </div>
-                                        <span className={`badge ${project.status === 'completed' ? 'bg-success' : project.status === 'pending' ? 'bg-warning text-dark' : 'bg-primary'} px-3 py-2 rounded-pill`}>
-                                            {project.status || "Active"}
-                                        </span>
-                                    </div>
+                    {projects.map((project, index) => {
+                        // 1. Get Budget
+                        const budget = Number(project.total_amount || project.budget || 0);
+                        
+                        // 2. Read the exact column name from your Laravel Controller
+                        const progressValue = project.work_completed_percentage;
+                        
+                        // 3. Fallback ONLY if the percentage is null
+                        const income = Number(project.total_income || 0);
+                        const fallbackProgress = budget > 0 ? Math.min(Math.round((income / budget) * 100), 100) : 0;
+                        
+                        const calculatedProgress = (progressValue !== undefined && progressValue !== null && progressValue !== "") 
+                            ? Number(progressValue) 
+                            : fallbackProgress;
 
-                                    {/* Title & Code */}
-                                    <h5 className="fw-bold mb-1 text-dark">{project.name || "Untitled Project"}</h5>
-                                    <p className="text-muted small mb-3">Code: {project.code || "N/A"}</p>
+                        return (
+                            <div className="col-md-6 col-lg-4" key={project.id}>
+                                <div 
+                                    className="card border-0 h-100"
+                                    style={{ borderRadius: "20px", boxShadow: "0 4px 20px rgba(0,0,0,0.03)" }}
+                                >
+                                    <div className="card-body p-4">
+                                        
+                                        <div className="d-flex justify-content-between align-items-start mb-3">
+                                            <div className="boss-icon-wrapper icon-bg-blue">
+                                                <i className="fas fa-folder-open"></i>
+                                            </div>
+                                            <span className={`badge ${project.status === 'completed' ? 'bg-success' : project.status === 'pending' ? 'bg-warning text-dark' : 'bg-primary'} px-3 py-2 rounded-pill`}>
+                                                {project.status || "Active"}
+                                            </span>
+                                        </div>
 
-                                    {/* Details Box */}
-                                    <div className="bg-light rounded-3 p-3 mb-4">
-                                        <div className="d-flex justify-content-between mb-2">
-                                            <span className="text-muted small">Client</span>
-                                            <span className="fw-medium text-dark small">{project.client || "N/A"}</span>
-                                        </div>
-                                        <div className="d-flex justify-content-between mb-2">
-                                            <span className="text-muted small">Budget</span>
-                                            <span className="fw-medium text-dark small">₹{Number(project.total_amount || project.budget || 0).toLocaleString()}</span>
-                                        </div>
-                                        <div className="d-flex justify-content-between">
-                                            <span className="text-muted small">Location</span>
-                                            <span className="fw-medium text-dark small">{project.location || "N/A"}</span>
-                                        </div>
-                                    </div>
+                                        <h5 className="fw-bold mb-1 text-dark">{project.project_name || "Untitled Project"}</h5>
+                                        <p className="text-muted small mb-3">Code: {project.project_code || "N/A"}</p>
 
-                                    {/* Progress */}
-                                    <div className="d-flex align-items-center justify-content-between mb-1">
-                                        <span className="text-muted small fw-bold">Progress</span>
-                                        <span className="fw-bold text-primary small">{project.progress || 0}%</span>
-                                    </div>
-                                    <div className="progress" style={{ height: "6px", borderRadius: "10px" }}>
-                                        <div className="progress-bar bg-primary" style={{ width: `${project.progress || 0}%`, borderRadius: "10px" }}></div>
+                                        <div className="bg-light rounded-3 p-3 mb-4">
+                                            <div className="d-flex justify-content-between mb-2">
+                                                <span className="text-muted small">Client</span>
+                                                <span className="fw-medium text-dark small">{project.client_name || "N/A"}</span>
+                                            </div>
+                                            <div className="d-flex justify-content-between mb-2">
+                                                <span className="text-muted small">Budget</span>
+                                                <span className="fw-medium text-dark small">₹{budget.toLocaleString('en-IN')}</span>
+                                            </div>
+                                            <div className="d-flex justify-content-between">
+                                                <span className="text-muted small">Location</span>
+                                                <span className="fw-medium text-dark small">{project.location || "N/A"}</span>
+                                            </div>
+                                        </div>
+
+                                        <div className="d-flex align-items-center justify-content-between mb-1">
+                                            <span className="text-muted small fw-bold">Progress</span>
+                                            <span className="fw-bold text-primary small">{calculatedProgress}%</span>
+                                        </div>
+                                        <div className="progress" style={{ height: "6px", borderRadius: "10px" }}>
+                                            <div 
+                                                className="progress-bar bg-primary" 
+                                                style={{ width: `${calculatedProgress}%`, borderRadius: "10px" }}
+                                            ></div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             )}
-
-            <style>{`
-                @keyframes slideUp { 
-                    to { opacity: 1; transform: translateY(0); } 
-                }
-                .hover-lift {
-                    transition: transform 0.2s ease, box-shadow 0.2s ease;
-                }
-                .hover-lift:hover {
-                    transform: translateY(-5px);
-                    box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important;
-                }
-            `}</style>
         </div>
     );
 };

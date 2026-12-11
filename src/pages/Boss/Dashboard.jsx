@@ -4,17 +4,29 @@ import api from '../../api/axios';
 import '../../assets/css/boss-layout.css';
 
 const Dashboard = () => {
-  // Dashboard data
+  // Announcements & Loading
   const [announcements, setAnnouncements] = useState([]);
   const [loading, setLoading] = useState(false);
+  
+  // Real Stats State
+  const [stats, setStats] = useState({
+    activeProjects: 0,
+    totalTasks: 0,
+    teamMembers: 0,
+    revenue: 0,
+    expenses: 0,
+    profit: 0,
+    projectStatus: { completed: 0, in_progress: 0, pending: 0 }
+  });
   
   // Modal state
   const [showModal, setShowModal] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newMessage, setNewMessage] = useState('');
 
-  // Chart Math
-  const chartPercent = 60;
+  // Dynamic Chart Math
+  const totalProjects = (stats.projectStatus?.completed || 0) + (stats.projectStatus?.in_progress || 0) + (stats.projectStatus?.pending || 0);
+  const chartPercent = totalProjects > 0 ? ((stats.projectStatus?.in_progress || 0) / totalProjects) * 100 : 0;
   const radius = 40;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (chartPercent / 100) * circumference;
@@ -23,14 +35,18 @@ const Dashboard = () => {
     try {
       setLoading(true);
 
-      // 1. Fetch dashboard data
+      // 1. Fetch Dashboard Stats
       try {
-        await api.get("/boss/dashboard-stats");
+        const statsRes = await api.get("/boss/dashboard-stats");
+        const statsData = statsRes.data?.data || statsRes.data;
+        if (statsData) {
+          setStats(statsData);
+        }
       } catch (err) {
         console.warn("Dashboard stats failed:", err.message);
       }
 
-      // 2. Fetch announcements in ISOLATION
+      // 2. Fetch Announcements
       try {
         const annRes = await api.get("/boss/announcements"); 
         
@@ -85,9 +101,7 @@ const Dashboard = () => {
         title: titleToPost, 
         message: messageToPost 
       });
-      
       fetchDashboard();
-      
     } catch (err) {
       console.error("Failed to post announcement:", err);
       alert("Failed to save announcement. Check console for details.");
@@ -117,7 +131,7 @@ const Dashboard = () => {
       {/* TOP STAT CARDS */}
       <div className="row g-4 mb-4">
         
-        {/* ACTIVE PROJECTS -> LINKS TO BOSS PROJECTS */}
+        {/* ACTIVE PROJECTS */}
         <div className="col-md-4">
           <Link to="/boss/projects" style={{ textDecoration: 'none' }}>
             <div className="card boss-card h-100 hover-lift">
@@ -131,7 +145,7 @@ const Dashboard = () => {
                   </button>
                 </div>
                 <h6 className="text-slate-500 fw-semibold mb-1">Active Projects</h6>
-                <h2 className="fw-extrabold mb-3 text-slate-900">2</h2>
+                <h2 className="fw-extrabold mb-3 text-slate-900">{stats.activeProjects}</h2>
                 <div className="d-flex align-items-center gap-2">
                   <span className="badge bg-light text-secondary px-2 py-1">0%</span>
                   <small className="text-slate-500 fw-medium">Click to view</small>
@@ -141,7 +155,7 @@ const Dashboard = () => {
           </Link>
         </div>
 
-        {/* TOTAL TASKS -> LINKS TO BOSS PROJECTS */}
+        {/* TOTAL TASKS */}
         <div className="col-md-4">
           <Link to="/boss/projects" style={{ textDecoration: 'none' }}>
             <div className="card boss-card h-100 hover-lift">
@@ -155,7 +169,7 @@ const Dashboard = () => {
                   </button>
                 </div>
                 <h6 className="text-slate-500 fw-semibold mb-1">Total Tasks</h6>
-                <h2 className="fw-extrabold mb-3 text-slate-900">0</h2>
+                <h2 className="fw-extrabold mb-3 text-slate-900">{stats.totalTasks}</h2>
                 <div className="d-flex align-items-center gap-2">
                   <span className="badge bg-light text-secondary px-2 py-1">0%</span>
                   <small className="text-slate-500 fw-medium">Click to view</small>
@@ -165,7 +179,7 @@ const Dashboard = () => {
           </Link>
         </div>
 
-        {/* TEAM MEMBERS -> LINKS TO BOSS TEAM */}
+        {/* TEAM MEMBERS */}
         <div className="col-md-4">
           <Link to="/boss/team" style={{ textDecoration: 'none' }}>
             <div className="card boss-card h-100 hover-lift">
@@ -179,7 +193,7 @@ const Dashboard = () => {
                   </button>
                 </div>
                 <h6 className="text-slate-500 fw-semibold mb-1">Team Members</h6>
-                <h2 className="fw-extrabold mb-3 text-slate-900">6</h2>
+                <h2 className="fw-extrabold mb-3 text-slate-900">{stats.teamMembers}</h2>
                 <div className="avatar-group">
                   <div className="avatar-circle bg-primary">J</div>
                   <div className="avatar-circle bg-success">A</div>
@@ -194,7 +208,7 @@ const Dashboard = () => {
       {/* BOTTOM SECTION */}
       <div className="row g-4">
 
-        {/* FINANCIAL OVERVIEW -> LINKS TO BOSS FINANCE */}
+        {/* FINANCIAL OVERVIEW */}
         <div className="col-md-4">
           <Link to="/boss/finance" style={{ textDecoration: 'none' }}>
             <div className="card boss-card h-100 hover-lift">
@@ -202,17 +216,19 @@ const Dashboard = () => {
                 <h5 className="fw-extrabold mb-4 text-slate-900">Financial Overview</h5>
                 <div className="row mb-5">
                   <div className="col-6">
-                    <h3 className="fw-extrabold mb-1 text-slate-900">₹1,520</h3>
+                    <h3 className="fw-extrabold mb-1 text-slate-900">₹{stats.revenue?.toLocaleString('en-IN') || 0}</h3>
                     <small className="text-slate-500 fw-medium">Total Revenue</small>
                   </div>
                   <div className="col-6 text-end">
-                    <h3 className="fw-extrabold mb-1 text-success">-₹218,480</h3>
+                    <h3 className={`fw-extrabold mb-1 ${stats.profit >= 0 ? 'text-success' : 'text-danger'}`}>
+                      ₹{stats.profit?.toLocaleString('en-IN') || 0}
+                    </h3>
                     <small className="text-slate-500 fw-medium">Net Profit</small>
                   </div>
                 </div>
                 <div className="mb-2 d-flex justify-content-between align-items-center">
                   <small className="fw-bold text-slate-500">Revenue vs Expenses</small>
-                  <span className="badge bg-light text-secondary rounded-pill">-14374% Margin</span>
+                  <span className="badge bg-light text-secondary rounded-pill">Updated</span>
                 </div>
                 <div className="progress" style={{ height: '8px', backgroundColor: '#f1f5f9', borderRadius: '10px' }}>
                   <div className="progress-bar bg-primary" role="progressbar" style={{ width: '15%', borderRadius: '10px' }}></div>
@@ -222,7 +238,7 @@ const Dashboard = () => {
           </Link>
         </div>
 
-        {/* PROJECT STATUS CHART -> LINKS TO BOSS PROJECTS */}
+        {/* PROJECT STATUS CHART */}
         <div className="col-md-4">
           <Link to="/boss/projects" style={{ textDecoration: 'none' }}>
             <div className="card boss-card h-100 hover-lift">
@@ -242,8 +258,10 @@ const Dashboard = () => {
                     />
                   </svg>
                   <div className="position-absolute top-50 start-50 translate-middle text-center">
-                    <h2 className="fw-extrabold mb-0 text-slate-900" style={{ fontSize: '2.5rem' }}>2</h2>
-                    <small className="text-slate-500 fw-bold" style={{ fontSize: '0.75rem', letterSpacing: '1px', textTransform: 'uppercase' }}>Active</small>
+                    <h2 className="fw-extrabold mb-0 text-slate-900" style={{ fontSize: '2.5rem' }}>
+                      {totalProjects}
+                    </h2>
+                    <small className="text-slate-500 fw-bold" style={{ fontSize: '0.75rem', letterSpacing: '1px', textTransform: 'uppercase' }}>Total</small>
                   </div>
                 </div>
                 <div className="d-flex flex-column gap-3 mt-5">
@@ -252,14 +270,14 @@ const Dashboard = () => {
                       <span className="rounded-circle bg-success" style={{ width: '10px', height: '10px' }}></span>
                       <span className="fw-bold text-slate-500">Completed</span>
                     </div>
-                    <span className="fw-bold text-slate-900">0</span>
+                    <span className="fw-bold text-slate-900">{stats.projectStatus?.completed || 0}</span>
                   </div>
                   <div className="d-flex justify-content-between align-items-center">
                     <div className="d-flex align-items-center gap-3">
                       <span className="rounded-circle bg-primary" style={{ width: '10px', height: '10px' }}></span>
                       <span className="fw-bold text-slate-500">In Progress</span>
                     </div>
-                    <span className="fw-bold text-slate-900">2</span>
+                    <span className="fw-bold text-slate-900">{stats.projectStatus?.in_progress || 0}</span>
                   </div>
                 </div>
               </div>
@@ -267,7 +285,7 @@ const Dashboard = () => {
           </Link>
         </div>
 
-        {/* ANNOUNCEMENTS (Not clickable, stays as is) */}
+        {/* ANNOUNCEMENTS */}
         <div className="col-md-4">
           <div className="card boss-card h-100">
             <div className="card-body p-4 d-flex flex-column">
