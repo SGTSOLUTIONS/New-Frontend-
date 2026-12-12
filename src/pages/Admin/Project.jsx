@@ -1331,6 +1331,8 @@ const Project = () => {
                 .progress { border-radius: 10px; }
                 .modal.show { background-color: rgba(0,0,0,0.5); }
                 .modal-dialog-scrollable .modal-body { overflow-y: auto; }
+
+                
                 .card { transition: all 0.3s ease; }
                 .card:hover { transform: translateY(-2px); }
             `}</style>

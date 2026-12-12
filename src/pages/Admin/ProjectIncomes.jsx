@@ -38,7 +38,7 @@ const ProjectIncomes = ({ projectId, onClose }) => {
     }, [projectId, dispatch]);
 
     const handleChange = (e) => {
-        const { name, value, files, type } = e.target;
+        const { name, value, files } = e.target;
         if (files && files.length > 0) {
             setFormData(prev => ({ ...prev, [name]: files[0] }));
             return;
@@ -260,18 +260,21 @@ const ProjectIncomes = ({ projectId, onClose }) => {
                         left: 0,
                         right: 0,
                         bottom: 0,
-                        overflow: 'auto'
+                        overflowY: 'auto' // This allows the whole modal to scroll if screen is too small
                     }}
                 >
                     <div 
-                        className="modal-dialog modal-dialog-scrollable" 
+                        className="modal-dialog modal-dialog-centered modal-dialog-scrollable" 
                         style={{ 
-                            margin: '1.75rem auto',
                             maxWidth: '800px',
+                            margin: '1.75rem auto',
+                            display: 'flex',
+                            flexDirection: 'column',
                             maxHeight: 'calc(100vh - 3.5rem)'
                         }}
                     >
-                        <div className="modal-content" style={{ maxHeight: 'calc(100vh - 3.5rem)' }}>
+                        <div className="modal-content" style={{ display: 'flex', flexDirection: 'column', maxHeight: '100%', overflow: 'hidden' }}>
+                            
                             <div className="modal-header">
                                 <h5 className="modal-title">
                                     {editingIncome ? 'Edit Income' : 'Add New Income'}
@@ -286,7 +289,9 @@ const ProjectIncomes = ({ projectId, onClose }) => {
                                     }}
                                 ></button>
                             </div>
-                            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', maxHeight: '100%' }}>
+                            
+                            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flex: '1 1 auto', overflow: 'hidden' }}>
+                                
                                 <div className="modal-body" style={{ overflowY: 'auto', flex: '1 1 auto' }}>
                                     <div className="row g-3">
                                         <div className="col-12">
@@ -434,7 +439,8 @@ const ProjectIncomes = ({ projectId, onClose }) => {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="modal-footer">
+                                
+                                <div className="modal-footer" style={{ flexShrink: 0 }}>
                                     <button 
                                         type="button" 
                                         className="btn btn-secondary"
